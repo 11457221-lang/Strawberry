@@ -1,0 +1,3224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Strawberry 草莓華語 AI 備課手札</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Base style tokens adapted to Soft Strawberry Kawaii Aesthetic */
+      --background: #FFF8F5;               /* Cream White */
+      --surface-container-low: #FFFFFF;    /* Crisp paper card */
+      --surface-container: #FCECEF;        /* Light Pink White */
+      --surface-container-high: #F8DDE2;   /* Primary Sakura Soft Pink */
+
+      /* Ink (WCAG AA compliant contrast on Cream White & Light Pink White) */
+      --on-surface: #4E2A35;               /* Deep Strawberry Cocoa Ink */
+      --on-surface-variant: #7D5360;       /* Soft Plum Rose */
+
+      /* Rules & Borders */
+      --outline: #ECA9B8;                  /* Strawberry Accent Pink */
+      --outline-variant: #F3CBD4;          /* Soft Sakura Border */
+
+      /* Accents */
+      --primary: #B87986;                  /* Muted Rose (user requested) */
+      --primary-accessible: #965463;       /* Deepened Rose for text & AA button ink */
+      --on-primary: #FFF8F5;
+      --primary-container: #F8DDE2;        /* Sakura Soft Pink */
+      --on-primary-container: #4E2A35;
+      --secondary: #ECA9B8;                /* Strawberry Accent Pink */
+      --secondary-ink: #8C4D5D;            /* Accessible secondary text */
+      --tertiary: #7FA37C;                 /* Strawberry Leaf Matcha Green */
+      --tertiary-soft: #E9F3E7;            /* Soft Matcha Wash */
+      --error: #C84B59;
+      --on-error: #FFF8F5;
+
+      /* Semantic & Data colors */
+      --positive: #5C8759;
+      --positive-bg: #EAF4E8;
+      --warning: #C47A38;
+      --warning-bg: #FDF1E2;
+      --focus: #965463;
+
+      --data-1: #965463;
+      --data-2: #ECA9B8;
+      --data-3: #7FA37C;
+      --data-4: #D49A6A;
+      --data-5: #8E7AA8;
+      --data-6: #6E97B0;
+      --data-7: #C85C6E;
+      --data-context: #E8D5DA;
+
+      /* Fonts */
+      --font-headline: 'Zen Maru Gothic', 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(2rem, 1.5rem + 1.8vw, 2.85rem);
+      --headline-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.18rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Effects (tinted strawberry shadows, never grey/black) */
+      --shadow-pink: 0 6px 20px rgb(184 121 134 / 0.15);
+      --shadow-pink-deep: 0 12px 30px rgb(184 121 134 / 0.25);
+      --shadow-petal: 0 4px 14px rgb(236 169 184 / 0.22);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Japanese stationery dot-grid background */
+    body {
+      background-image: radial-gradient(var(--outline-variant) 1.15px, transparent 1.15px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg) var(--space-3xl);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Navbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .profile-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .profile-trigger {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs);
+      cursor: pointer;
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .profile-trigger:hover {
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-petal);
+      transform: translateY(-1px);
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      border: 2px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      line-height: 1.2;
+    }
+    .profile-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .profile-role {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + var(--space-sm));
+      left: 0;
+      width: 240px;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-sm);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .dropdown-menu.open { display: flex; }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      background: transparent;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-height: 40px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dropdown-item:hover {
+      background: var(--surface-container);
+    }
+    .dropdown-divider {
+      height: 1px;
+      background: var(--outline-variant);
+      margin: var(--space-xs) var(--space-sm);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary-accessible);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-soft:hover {
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-petal);
+    }
+
+    .btn-google {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      box-shadow: var(--shadow-petal);
+    }
+    .btn-google:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary-accessible);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 38px;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* Hero Journal Banner */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(135deg, var(--surface-container-low) 0%, var(--surface-container) 100%);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: var(--space-xl);
+      overflow: hidden;
+    }
+
+    .hero-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary-accessible);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+      font-weight: 700;
+      color: var(--secondary-ink);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .hero-desc {
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .hero-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 38px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--primary-container);
+    }
+
+    .hero-illustration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .strawberry-mascot {
+      width: min(230px, 100%);
+      height: auto;
+      filter: drop-shadow(0 10px 18px rgb(184 121 134 / 0.22));
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .hero-illustration:hover .strawberry-mascot {
+      transform: rotate(-3deg) scale(1.04);
+    }
+
+    .journal-note-pill {
+      margin-top: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1.5px dashed var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* 7 Tool Selector Cards Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .tool-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-sm);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .tool-card:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .tool-card.active {
+      background: var(--surface-container);
+      border-color: var(--primary-accessible);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .tool-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: var(--space-sm);
+    }
+    .tool-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--primary-accessible);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tool-card.custom-tool .tool-icon-badge {
+      background: var(--tertiary-soft);
+      color: var(--positive);
+    }
+
+    .tool-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary-ink);
+      border: 1px solid var(--outline-variant);
+    }
+    .tool-card.custom-tool .tool-tag {
+      background: var(--tertiary-soft);
+      color: var(--positive);
+      border-color: var(--tertiary);
+    }
+
+    .tool-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .tool-card-desc {
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Active Tool Workspace */
+    .workspace-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .workspace-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1.5px dashed var(--outline-variant);
+    }
+
+    .workspace-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .workspace-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .workspace-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .form-panel {
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .field-hint {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 0.625rem 1rem;
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+    .textarea-control {
+      border-radius: var(--rounded);
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      border-color: var(--primary-accessible);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-pill {
+      padding: 5px 12px;
+      min-height: 32px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .preset-pill:hover, .preset-pill.selected {
+      background: var(--primary-accessible);
+      color: var(--on-primary);
+      border-color: var(--primary-accessible);
+      transform: var(--pop-scale);
+    }
+
+    .output-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .preview-card {
+      background: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .prompt-box {
+      background: var(--surface-container-low);
+      border: 1.5px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    /* Slide / Flashcard Visual Styles */
+    .vocab-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .vocab-mini-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-petal);
+    }
+    .vocab-word {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .vocab-pinyin {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--primary-accessible);
+      font-weight: 600;
+    }
+    .vocab-pos {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    /* Visualizer Card */
+    .visual-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .visual-art-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: 1.5px dashed var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    /* TBCL Text Analyzer */
+    .tbcl-annotated-text {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      line-height: 2.15;
+      font-size: 1.05rem;
+    }
+    .tbcl-token {
+      display: inline-block;
+      padding: 2px 7px;
+      margin: 2px 3px;
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .tbcl-lv1 { background: var(--positive-bg); color: var(--positive); border-color: var(--tertiary); }
+    .tbcl-lv2 { background: var(--primary-container); color: var(--on-surface); border-color: var(--outline); }
+    .tbcl-lv3 { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); }
+    .tbcl-lv4 { background: var(--surface-container-high); color: var(--primary-accessible); border-color: var(--primary); }
+    .tbcl-lv5 { background: var(--surface-container); color: var(--on-surface-variant); border-color: var(--outline-variant); }
+
+    .level-bar-row {
+      display: grid;
+      grid-template-columns: 95px minmax(0, 1fr) 46px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.82rem;
+    }
+    .level-bar-track {
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .level-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary-accessible);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Info Gap Worksheet */
+    .worksheet-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .worksheet-sheet {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .worksheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: var(--space-sm);
+    }
+    .worksheet-table th, .worksheet-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .worksheet-table th {
+      background: var(--surface-container);
+      font-weight: 700;
+    }
+    .gap-blank {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--primary-accessible);
+      font-weight: 800;
+      font-family: var(--font-mono);
+    }
+
+    /* Custom Tool A: Character Anatomy + Tianzige Canvas */
+    .hanzi-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .tianzige-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tianzige-canvas {
+      width: 160px;
+      height: 160px;
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: crosshair;
+      touch-action: none;
+      background-image:
+        linear-gradient(to right, transparent 49.5%, var(--outline-variant) 49.5%, var(--outline-variant) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, var(--outline-variant) 49.5%, var(--outline-variant) 50.5%, transparent 50.5%);
+    }
+    .radical-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .radical-tile {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    .radical-char {
+      font-family: var(--font-headline);
+      font-size: 1.6rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    /* Custom Tool B: Tone Minimal Pairs */
+    .tone-pair-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .tone-pair-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tone-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      min-height: 32px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tone-play-btn:hover {
+      background: var(--primary-container);
+    }
+
+    /* Toast Feedback */
+    .toast-banner {
+      position: fixed;
+      bottom: var(--space-lg);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--on-surface);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink-deep);
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      z-index: 90;
+    }
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Slide-out History Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgb(78 42 53 / 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out);
+      z-index: 60;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .history-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(420px, 94vw);
+      background: var(--background);
+      border-left: 2px solid var(--outline);
+      box-shadow: var(--shadow-pink-deep);
+      transform: translateX(100%);
+      transition: transform var(--dur-long) var(--ease-out);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-lg);
+      gap: var(--space-md);
+    }
+    .history-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-right: 4px;
+    }
+
+    .history-item {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-petal);
+    }
+    .history-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Modals (Google Auth & Profile/Settings) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgb(78 42 53 / 0.34);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: min(460px, 100%);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .account-choice {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .account-choice:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+      padding-top: var(--space-lg);
+      border-top: 1.5px dashed var(--outline-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-card { grid-template-columns: 1fr; text-align: center; }
+      .hero-quick-chips { justify-content: center; }
+      .workspace-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm) var(--space-sm) var(--space-2xl); }
+      .workspace-card { padding: var(--space-md); }
+      .hero-card { padding: var(--space-lg); }
+      .field-row { grid-template-columns: 1fr; }
+      .visual-stage { grid-template-columns: 1fr; }
+      .hanzi-stage { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- 1. Top Navbar -->
+    <header class="topbar" aria-label="主導覽列">
+      <div class="profile-wrap" id="profile-wrap">
+        <button type="button" class="profile-trigger" id="profile-trigger-btn" onclick="toggleProfileDropdown()" aria-expanded="false" aria-controls="profile-dropdown">
+          <span class="avatar-circle" id="nav-avatar">
+            <!-- Cute Strawberry Teacher SVG Avatar -->
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 7C10.5 7 7 11.2 7 16.2C7 22.4 12.2 27 16 27C19.8 27 25 22.4 25 16.2C25 11.2 21.5 7 16 7Z" fill="#ECA9B8" stroke="#965463" stroke-width="1.8"/>
+              <path d="M11 8C12.5 5 14.5 5 16 7C17.5 5 19.5 5 21 8C19 9.2 13 9.2 11 8Z" fill="#7FA37C" stroke="#4E2A35" stroke-width="1.4"/>
+              <circle cx="13" cy="16" r="1.3" fill="#4E2A35"/>
+              <circle cx="19" cy="16" r="1.3" fill="#4E2A35"/>
+              <path d="M14.2 19.2C15.2 20.2 16.8 20.2 17.8 19.2" stroke="#4E2A35" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="profile-meta">
+            <span class="profile-name" id="nav-display-name">訪客華語教師</span>
+            <span class="profile-role" id="nav-user-status">尚未登入 · 單機備課模式</span>
+          </span>
+          <i data-lucide="chevron-down" style="width:16px;height:16px;" aria-hidden="true"></i>
+        </button>
+
+        <div class="dropdown-menu" id="profile-dropdown" role="menu">
+          <button type="button" class="dropdown-item" onclick="openAccountModal('profile')" role="menuitem">
+            <i data-lucide="user-round" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>個人檔案 (Profile)</span>
+          </button>
+          <button type="button" class="dropdown-item" onclick="openHistoryDrawer('all')" role="menuitem">
+            <i data-lucide="history" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>歷史紀錄 (History)</span>
+          </button>
+          <button type="button" class="dropdown-item" onclick="openHistoryDrawer('starred')" role="menuitem">
+            <i data-lucide="bookmark-heart" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>我的教學作品 (My Works)</span>
+          </button>
+          <button type="button" class="dropdown-item" onclick="openAccountModal('settings')" role="menuitem">
+            <i data-lucide="sliders-horizontal" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>偏好設定 (Settings)</span>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button type="button" class="dropdown-item" id="dropdown-auth-action" onclick="handleDropdownAuthAction()" role="menuitem">
+            <i data-lucide="log-out" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span id="dropdown-auth-text">登入 Google 帳號</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-soft" onclick="openHistoryDrawer('all')">
+          <i data-lucide="history" style="width:17px;height:17px;" aria-hidden="true"></i>
+          <span>歷史紀錄</span>
+          <span class="badge-count" id="history-count-badge">0</span>
+        </button>
+        <button type="button" class="btn btn-google" id="google-auth-btn" onclick="openGoogleLoginModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#FCECEF" stroke="#965463" stroke-width="1.8"/>
+            <path d="M12 7.5V12H16.5C15.8 14.5 13.7 16 11.5 16C8.8 16 7 14.1 7 11.8C7 9.4 9 7.5 12 7.5Z" fill="#965463"/>
+          </svg>
+          <span id="google-auth-btn-text">使用 Google 登入</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Center Hero Section -->
+    <section class="hero-card" aria-labelledby="hero-brand-title">
+      <div>
+        <div class="hero-ribbon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4C9.5 4 7.5 6 7.5 8.5C7.5 10 8.5 11.5 12 13C15.5 11.5 16.5 10 16.5 8.5C16.5 6 14.5 4 12 4Z" fill="#965463"/>
+            <circle cx="12" cy="12" r="2.2" fill="#FFF8F5"/>
+            <path d="M12 13L7 19L12 17L17 19L12 13Z" fill="#ECA9B8" stroke="#965463" stroke-width="1.4"/>
+          </svg>
+          <span>TBCL / TOCFL 華語文能力基準 AI 備課手札</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-brand-title">
+          <em>Strawberry</em> 草莓華語備課室
+        </h1>
+        <p class="hero-tagline">「請問你今天想做什麼呢？」</p>
+        <p class="hero-desc">
+          結合國家教育研究院「臺灣華語文能力基準（TBCL 3等7級）」與教學科技（EdTech），為華語教師打造可愛又實用的備課工作台：從生詞與語法簡報提示詞、視覺情境卡、教材分級比對、資訊差工作單到漢字故事與聲調練習，一次完成。
+        </p>
+
+        <div class="hero-quick-chips">
+          <button type="button" class="chip-btn" onclick="selectTool('vocab', true)">🍓 生詞簡報提示詞</button>
+          <button type="button" class="chip-btn" onclick="selectTool('tbcl', true)">🌸 教材 TBCL 檢測</button>
+          <button type="button" class="chip-btn" onclick="selectTool('hanzi', true)">✏️ 漢字象形故事卡</button>
+          <button type="button" class="chip-btn" onclick="selectTool('tone', true)">🎵 聲調最小對立體</button>
+        </div>
+      </div>
+
+      <div class="hero-illustration">
+        <!-- Hand-drawn Minimal Kawaii Strawberry SVG with Bow & Sakura Blossoms -->
+        <svg class="strawberry-mascot" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Soft Halo & Blossoms -->
+          <circle cx="120" cy="124" r="92" fill="#FFF8F5" stroke="#F3CBD4" stroke-width="3" stroke-dasharray="7 7"/>
+          <!-- Small Flower Top Left -->
+          <g transform="translate(36, 54)">
+            <circle cx="0" cy="-8" r="5" fill="#F8DDE2" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="8" cy="-2" r="5" fill="#F8DDE2" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="5" cy="7" r="5" fill="#F8DDE2" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="-5" cy="7" r="5" fill="#F8DDE2" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="-8" cy="-2" r="5" fill="#F8DDE2" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="0" cy="1" r="3.5" fill="#ECA9B8"/>
+          </g>
+          <!-- Small Flower Bottom Right -->
+          <g transform="translate(198, 178) scale(0.85)">
+            <circle cx="0" cy="-8" r="5" fill="#FCECEF" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="8" cy="-2" r="5" fill="#FCECEF" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="5" cy="7" r="5" fill="#FCECEF" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="-5" cy="7" r="5" fill="#FCECEF" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="-8" cy="-2" r="5" fill="#FCECEF" stroke="#965463" stroke-width="1.5"/>
+            <circle cx="0" cy="1" r="3.5" fill="#B87986"/>
+          </g>
+
+          <!-- Strawberry Body -->
+          <path d="M120 58C79 58 55 86 58 124C61 167 96 202 120 202C144 202 179 167 182 124C185 86 161 58 120 58Z" fill="#F8DDE2" stroke="#965463" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Inner Highlight -->
+          <path d="M77 95C73 108 73 123 76 135" stroke="#FFF8F5" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Calyx Leaves -->
+          <path d="M84 68C78 52 96 46 110 58C114 44 126 44 130 58C144 46 162 52 156 68C144 76 132 71 120 67C108 71 96 76 84 68Z" fill="#9BC098" stroke="#4E2A35" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Stem -->
+          <path d="M120 49C120 38 125 32 132 29" stroke="#4E2A35" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- Cute Bow Ribbon on Calyx -->
+          <g transform="translate(154, 58) rotate(16)">
+            <path d="M0 0C-10 -8 -18 -5 -16 3C-14 10 -4 6 0 0Z" fill="#ECA9B8" stroke="#965463" stroke-width="2.2"/>
+            <path d="M0 0C10 -8 18 -5 16 3C14 10 4 6 0 0Z" fill="#ECA9B8" stroke="#965463" stroke-width="2.2"/>
+            <circle cx="0" cy="0" r="3.8" fill="#FFF8F5" stroke="#965463" stroke-width="2"/>
+          </g>
+
+          <!-- Strawberry Seeds -->
+          <ellipse cx="88" cy="100" rx="2.3" ry="3.8" fill="#B87986" transform="rotate(-10 88 100)"/>
+          <ellipse cx="152" cy="100" rx="2.3" ry="3.8" fill="#B87986" transform="rotate(10 152 100)"/>
+          <ellipse cx="78" cy="148" rx="2.3" ry="3.8" fill="#B87986" transform="rotate(-12 78 148)"/>
+          <ellipse cx="162" cy="148" rx="2.3" ry="3.8" fill="#B87986" transform="rotate(12 162 148)"/>
+          <ellipse cx="102" cy="175" rx="2.3" ry="3.8" fill="#B87986"/>
+          <ellipse cx="138" cy="175" rx="2.3" ry="3.8" fill="#B87986"/>
+
+          <!-- Kawaii Face -->
+          <circle cx="100" cy="122" r="5.2" fill="#4E2A35"/>
+          <circle cx="98.5" cy="120.2" r="1.8" fill="#FFF8F5"/>
+          <circle cx="140" cy="122" r="5.2" fill="#4E2A35"/>
+          <circle cx="138.5" cy="120.2" r="1.8" fill="#FFF8F5"/>
+          <!-- Cheeks -->
+          <ellipse cx="86" cy="131" rx="7.5" ry="4.5" fill="#ECA9B8" opacity="0.75"/>
+          <ellipse cx="154" cy="131" rx="7.5" ry="4.5" fill="#ECA9B8" opacity="0.75"/>
+          <!-- Smile -->
+          <path d="M111 131C114 137 126 137 129 131" stroke="#4E2A35" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <div class="journal-note-pill">今日備課小語：把難懂的語法變成草莓一樣甜 ✨</div>
+      </div>
+    </section>
+
+    <!-- 3. Seven Tools Selector Grid (5 Core + 2 Custom) -->
+    <section aria-labelledby="tools-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="tools-heading">
+            <i data-lucide="sparkles" style="width:22px;height:22px;color:var(--primary-accessible);" aria-hidden="true"></i>
+            <span>5 項基礎工具 ＋ 2 項進階自創工具</span>
+          </h2>
+          <p class="section-sub">點選任一張手札卡片，立即在下方展開互動工作區，並可隨時儲存至「歷史紀錄」</p>
+        </div>
+      </div>
+
+      <div class="tools-grid" role="tablist" aria-label="備課工具選單">
+        <!-- Core 1 -->
+        <button type="button" class="tool-card active" id="card-vocab" onclick="selectTool('vocab', false)" role="tab" aria-selected="true">
+          <div class="tool-card-top">
+            <span class="tool-icon-badge"><i data-lucide="presentation" style="width:20px;height:20px;" aria-hidden="true"></i></span>
+            <span class="tool-tag">基礎工具 01</span>
+          </div>
+          <h3 class="tool-card-title">生詞簡報提示詞生成器</h3>
+          <p class="tool-card-desc">依 TBCL 分級自動生成詞性、拼音、注音、搭配詞與情境例句卡片及 AI 簡報提示詞。</p>
+        </button>
+
+        <!-- Core 2 -->
+        <button type="button" class="tool-card" id="card-grammar" onclick="selectTool('grammar', false)" role="tab" aria-selected="false">
+          <div class="tool-card-top">
+            <span class="tool-icon-badge"><i data-lucide="book-open-check" style="width:20px;height:20px;" aria-hidden="true"></i></span>
+            <span class="tool-tag">基礎工具 02</span>
+          </div>
+          <h3 class="tool-card-title">語法點簡報提示詞生成器</h3>
+          <p class="tool-card-desc">結合結構公式、學習者偏誤診斷（Error Analysis）與課堂替換練習的語法教案提示詞。</p>
+        </button>
+
+        <!-- Core 3 -->
+        <button type="button" class="tool-card" id="card-visual" onclick="selectTool('visual', false)" role="tab" aria-selected="false">
+          <div class="tool-card-top">
+            <span class="tool-icon-badge"><i data-lucide="image" style="width:20px;height:20px;" aria-hidden="true"></i></span>
+            <span class="tool-tag">基礎工具 03</span>
+          </div>
+          <h3 class="tool-card-title">生詞示意表徵圖／影片生成器</h3>
+          <p class="tool-card-desc">即時預覽拼音、筆畫部首提示與插畫卡片，一鍵產出 Midjourney / Sora 視覺提示詞。</p>
+        </button>
+
+        <!-- Core 4 -->
+        <button type="button" class="tool-card" id="card-tbcl" onclick="selectTool('tbcl', false)" role="tab" aria-selected="false">
+          <div class="tool-card-top">
+            <span class="tool-icon-badge"><i data-lucide="library" style="width:20px;height:20px;" aria-hidden="true"></i></span>
+            <span class="tool-tag">基礎工具 04</span>
+          </div>
+          <h3 class="tool-card-title">教材比對資料庫 (TBCL/國教院)</h3>
+          <p class="tool-card-desc">貼上課文即時比對 TBCL 3等7級詞彙分布，內建國教院 COCT 與 TOCFL 分級參考。</p>
+        </button>
+
+        <!-- Core 5 -->
+        <button type="button" class="tool-card" id="card-infogap" onclick="selectTool('infogap', false)" role="tab" aria-selected="false">
+          <div class="tool-card-top">
+            <span class="tool-icon-badge"><i data-lucide="messages-square" style="width:20px;height:20px;" aria-hidden="true"></i></span>
+            <span class="tool-tag">基礎工具 05</span>
+          </div>
+          <h3 class="tool-card-title">Information Gap 資訊差工作單</h3>
+          <p class="tool-card-desc">自動設計 Student A / B 互補資訊與口語對話任務表，支援切換視角與下載工作單。</p>
+        </button>
+
+        <!-- Custom A -->
+        <button type="button" class="tool-card custom-tool" id="card-hanzi" onclick="selectTool('hanzi', false)" role="tab" aria-selected="false">
+          <div class="tool-card-top">
+            <span class="tool-icon-badge"><i data-lucide="pen-tool" style="width:20px;height:20px;" aria-hidden="true"></i></span>
+            <span class="tool-tag">自創工具 A · 記字痛點</span>
+          </div>
+          <h3 class="tool-card-title">漢字部件拆解與象形故事卡</h3>
+          <p class="tool-card-desc">解析六書與偏旁部件意義、編寫記憶故事，並附帶互動式田字格手寫描紅畫布。</p>
+        </button>
+
+        <!-- Custom B -->
+        <button type="button" class="tool-card custom-tool" id="card-tone" onclick="selectTool('tone', false)" role="tab" aria-selected="false">
+          <div class="tool-card-top">
+            <span class="tool-icon-badge"><i data-lucide="audio-waveform" style="width:20px;height:20px;" aria-hidden="true"></i></span>
+            <span class="tool-tag">自創工具 B · 語音痛點</span>
+          </div>
+          <h3 class="tool-card-title">聲調最小對立體與變調練習單</h3>
+          <p class="tool-card-desc">針對二三聲混淆及「不／一／三聲連讀」變調，提供聲調曲線聽辨與課堂朗讀單。</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Active Interactive Workspace -->
+    <main class="workspace-card" id="workspace-section" aria-live="polite">
+      <div class="workspace-header">
+        <div class="workspace-title-group">
+          <span class="tool-icon-badge" id="ws-icon-badge">
+            <i data-lucide="presentation" style="width:22px;height:22px;" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h2 class="section-title" id="ws-title">生詞簡報提示詞生成器</h2>
+            <p class="section-sub" id="ws-subtitle">輸入生詞與 TBCL 等級，即時預覽簡報卡片與 AI 提示詞</p>
+          </div>
+        </div>
+        <div class="workspace-actions">
+          <button type="button" class="btn btn-soft" onclick="saveCurrentToHistory(false)">
+            <i data-lucide="save" style="width:17px;height:17px;" aria-hidden="true"></i>
+            <span>存入歷史紀錄</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="saveCurrentToHistory(true)">
+            <i data-lucide="bookmark-plus" style="width:17px;height:17px;" aria-hidden="true"></i>
+            <span>收藏至我的作品</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="workspace-body"></div>
+    </main>
+
+    <footer class="page-footer">
+      Strawberry 草莓華語 AI 備課手札 · 依據「臺灣華語文能力基準（TBCL）」3等7級與國教院 COCT 分級架構設計 · 資料儲存於 Notebook 安全工作區狀態
+    </footer>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Slide-out History & My Works Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeHistoryDrawer()"></div>
+  <aside class="history-drawer" id="history-drawer" aria-label="歷史紀錄與我的教學作品">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+      <h2 class="section-title" style="font-size:1.2rem;">
+        <i data-lucide="history" style="width:20px;height:20px;color:var(--primary-accessible);" aria-hidden="true"></i>
+        <span id="drawer-title">備課歷史紀錄</span>
+      </h2>
+      <button type="button" class="btn btn-ghost" onclick="closeHistoryDrawer()" aria-label="關閉歷史紀錄抽屜">
+        <i data-lucide="x" style="width:20px;height:20px;" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;">
+      <button type="button" class="preset-pill selected" id="filter-all" onclick="setDrawerFilter('all')">全部紀錄</button>
+      <button type="button" class="preset-pill" id="filter-starred" onclick="setDrawerFilter('starred')">我的教學作品 ★</button>
+      <button type="button" class="btn btn-ghost" style="margin-left:auto;font-size:0.8rem;" onclick="exportAllHistory()">匯出備份</button>
+    </div>
+
+    <div class="drawer-list" id="drawer-list"></div>
+  </aside>
+
+  <!-- Google Auth & Account Modal -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h2 class="section-title" id="modal-heading" style="font-size:1.25rem;">使用 Google 登入</h2>
+        <button type="button" class="btn btn-ghost" onclick="closeModal()" aria-label="關閉視窗">
+          <i data-lucide="x" style="width:20px;height:20px;" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. Static Domain Knowledge & Presets (TBCL / TOCFL Grounded)
+    // =========================================================================
+    const TOOL_META = {
+      vocab: {
+        title: `生詞簡報提示詞生成器`,
+        subtitle: `輸入生詞與 TBCL 等級，即時生成詞性、拼音、搭配詞、情境例句與簡報 AI 提示詞`,
+        icon: `presentation`
+      },
+      grammar: {
+        title: `語法點簡報提示詞生成器`,
+        subtitle: `整合結構公式、學習者偏誤分析（Error Analysis）與情境操練題`,
+        icon: `book-open-check`
+      },
+      visual: {
+        title: `生詞示意表徵圖／影片生成器`,
+        subtitle: `即時渲染生詞視覺閃卡（拼音、注音與筆順部首），並產出 Midjourney / Sora 提示詞`,
+        icon: `image`
+      },
+      tbcl: {
+        title: `教材比對資料庫（TBCL / 國教院等級比對）`,
+        subtitle: `依據臺灣華語文能力基準 3等7級與國教院 COCT 分級架構，即時剖析課文詞彙難易度`,
+        icon: `library`
+      },
+      infogap: {
+        title: `Information Gap (資訊差) 工作單生成器`,
+        subtitle: `建立 Student A / Student B 互補表格與課堂口語互動任務單`,
+        icon: `messages-square`
+      },
+      hanzi: {
+        title: `漢字部件拆解與象形故事卡生成器`,
+        subtitle: `拆解六書偏旁與記憶故事，搭配互動田字格描紅練習，解決記字痛點`,
+        icon: `pen-tool`
+      },
+      tone: {
+        title: `聲調最小對立體與變調練習單生成器`,
+        subtitle: `針對二／三聲辨音與「不／一／三聲連讀」變調規則，提供聽辨與課堂朗讀單`,
+        icon: `audio-waveform`
+      }
+    };
+
+    const VOCAB_DICT = {
+      '預約': { pinyin: `yù yuē`, zhuyin: `ㄩˋ ㄩㄝ`, pos: `動詞`, coll: `預約掛號、預約時間、提前預約`, ex: `週末人很多，我們最好提前預約餐廳的位子。`, en: `to make an appointment / reserve` },
+      '體驗': { pinyin: `tǐ yàn`, zhuyin: `ㄊㄧˇ ㄧㄢˋ`, pos: `動詞 / 名詞`, coll: `體驗生活、親身體驗、文化體驗`, ex: `這次來台南旅遊，我想體驗自己做鳳梨酥。`, en: `to experience personally` },
+      '稍微': { pinyin: `shāo wēi`, zhuyin: `ㄕㄠ ㄨㄟ`, pos: `副詞`, coll: `稍微休息、稍微等一下、稍微有點貴`, ex: `你走了一整天，先坐下來稍微休息一下吧。`, en: `a little bit / slightly` },
+      '逛夜市': { pinyin: `guàng yè shì`, zhuyin: `ㄍㄨㄤˋ ㄧㄝˋ ㄕˋ`, pos: `離合詞`, coll: `去逛夜市、一起逛夜市、逛完夜市`, ex: `外國朋友最喜歡晚上去逛夜市吃小吃。`, en: `to stroll through a night market` },
+      '建議': { pinyin: `jiàn yì`, zhuyin: `ㄐㄧㄢˋ ㄧˋ`, pos: `動詞 / 名詞`, coll: `提出建議、我建議、聽從建議`, ex: `老師建議我們每天花十分鐘複習生詞。`, en: `to suggest / suggestion` },
+      '環境': { pinyin: `huán jìng`, zhuyin: `ㄏㄨㄢˊ ㄐㄧㄥˋ`, pos: `名詞`, coll: `學習環境、保護環境、環境安靜`, ex: `這家咖啡廳的環境很安靜，適合備課。`, en: `environment / surroundings` }
+    };
+
+    const GRAMMAR_PRESETS = [
+      {
+        name: `把字句`,
+        level: `第3級（進階基礎）`,
+        formula: `主語 + 把 + 受詞（定指）+ 動詞 + 其他成分（結果/趨向/處所）`,
+        error: `學習者常漏掉動詞後的「其他成分」，誤說成「*我把咖啡喝」。`,
+        correction: `必須加上結果或處置補語，例如：「我把咖啡喝完了」或「請把書放在桌上」。`,
+        dialogue: `A：天氣這麼熱，你把窗戶打開好嗎？\nB：沒問題，我已經把電風扇也打開了！`,
+        drill: `請用「把字句」改寫：請你關掉教室的燈。 → ______________________`
+      },
+      {
+        name: `比字句`,
+        level: `第2級（基礎）`,
+        formula: `A + 比 + B + 形容詞 + （一點兒／得多／多了）`,
+        error: `受母語影響，常在形容詞前誤加「很」，如「*今天比昨天很熱」。`,
+        correction: `「比字句」不可搭配程度副詞「很／非常」，要表示程度差異須放在形容詞後方（如「熱一點」、「熱多了」）。`,
+        dialogue: `A：坐高鐵去高雄比開車快多了！\nB：對呀，而且坐車也比開車輕鬆一點。`,
+        drill: `請比較兩種水果並造句（草莓 / 蘋果 / 甜）：______________________`
+      },
+      {
+        name: `經驗態「過」`,
+        level: `第2級（基礎）`,
+        formula: `主語 + 動詞 + 過 + （受詞） / 否定：沒（有）+ 動詞 + 過`,
+        error: `與完成態「了」混淆，或否定時誤用「*不吃過」。`,
+        correction: `「過」強調過去曾經有過的經驗，否定固定用「沒（有）＋動詞＋過」。`,
+        dialogue: `A：你喝過台灣的珍珠奶茶嗎？\nB：我喝過兩次，不過我還沒去過花蓮。`,
+        drill: `請用「沒……過」回答：你去過台灣的離島嗎？ → ______________________`
+      },
+      {
+        name: `越……越……`,
+        level: `第3級（進階基礎）`,
+        formula: `主語 + 越 + V1 + 越 + V2/Adj`,
+        error: `常誤將形容詞放在第一格之前或重複主語位置錯置，如「*我中文越學越好聽」。`,
+        correction: `兩者皆隨時間或程度遞增，第一格常為動作或變化，第二格為結果狀態。`,
+        dialogue: `A：最近練習聲調，覺得越來越自然了！\nB：真的，中文真的是越說越流利。`,
+        drill: `請完成句子：這家店的草莓大福真是 ______________________。`
+      }
+    ];
+
+    const VISUAL_PRESETS = [
+      { word: `珍珠奶茶`, pinyin: `zhēn zhū nǎi chá`, zhuyin: `ㄓㄣ ㄓㄨ ㄋㄞˇ ㄔㄚˊ`, strokes: `珍(9畫/玉部) 珠(10畫/玉部) 奶(5畫/女部) 茶(9畫/艸部)`, scene: `杯中裝著粉嫩奶茶與Q彈黑珍珠，插著粗吸管與可愛草莓貼紙`, iconKey: `boba` },
+      { word: `逛夜市`, pinyin: `guàng yè shì`, zhuyin: `ㄍㄨㄤˋ ㄧㄝˋ ㄕˋ`, strokes: `逛(10畫/辵部) 夜市(8畫/夕部・5畫/巾部)`, scene: `暖黃燈籠高掛的台灣夜市攤位，行人拿著小吃微笑漫步`, iconKey: `market` },
+      { word: `搭高鐵`, pinyin: `dā gāo tiě`, zhuyin: `ㄉㄚ ㄍㄠ ㄊㄧㄝˇ`, strokes: `搭(12畫/手部) 高(10畫/高部) 鐵(21畫/金部)`, scene: `流線型橘白高速列車穿梭在粉櫻與綠樹之間的車站月台`, iconKey: `train` },
+      { word: `寫書法`, pinyin: `xiě shū fǎ`, zhuyin: `ㄒㄧㄝˇ ㄕㄨ ㄈㄚˇ`, strokes: `寫(15畫/宀部) 書(10畫/曰部) 法(8畫/水部)`, scene: `木桌上鋪著宣紙與毛筆、硯台，寫著工整的「春」字`, iconKey: `brush` },
+      { word: `採草莓`, pinyin: `cǎi cǎo méi`, zhuyin: `ㄘㄞˇ ㄘㄠˇ ㄇㄟˊ`, strokes: `採(11畫/手部) 草(9畫/艸部) 莓(11畫/艸部)`, scene: `陽光溫暖的草莓園裡，竹籃裝滿鮮紅飽滿的草莓`, iconKey: `berry` }
+    ];
+
+    // Built-in simplified TBCL level lookup dictionary for live passage analysis
+    const TBCL_LEXICON = {
+      '我': 1, '你': 1, '他': 1, '們': 1, '很': 1, '好': 1, '喜歡': 1, '吃': 1, '喝': 1, '去': 1, '來': 1, '買': 1, '看': 1, '說': 1, '今天': 1, '明天': 1, '早上': 1, '晚上': 1, '朋友': 1, '老師': 1, '學生': 1, '中文': 1, '台灣': 1, '草莓': 1, '茶': 1, '水': 1, '書': 1, '家': 1, '人': 1, '的': 1, '了': 1, '在': 1, '是': 1, '有': 1, '沒': 1, '不': 1, '和': 1, '也': 1, '都': 1,
+      '週末': 2, '夜市': 2, '珍珠奶茶': 2, '高鐵': 2, '旅遊': 2, '電影': 2, '快樂': 2, '準備': 2, '練習': 2, '問題': 2, '幫助': 2, '一起': 2, '覺得': 2, '因為': 2, '所以': 2, '但是': 2, '雖然': 2, '已經': 2, '還是': 2, '坐車': 2, '方便': 2, '好玩': 2, '好吃': 2, '天氣': 2, '休息': 2,
+      '體驗': 3, '預約': 3, '稍微': 3, '環境': 3, '建議': 3, '文化': 3, '決定': 3, '印象': 3, '特色': 3, '傳統': 3, '選擇': 3, '比較': 3, '影響': 3, '機會': 3, '適合': 3, '豐富': 3, '安排': 3, '交通': 3, '風景': 3, '熱鬧': 3,
+      '觀察': 4, '互動': 4, '分析': 4, '結構': 4, '教材': 4, '提升': 4, '效率': 4, '表達': 4, '習慣': 4, '解決': 4, '過程': 4, '討論': 4, '設計': 4, '發展': 4, '確實': 4, '具備': 4, '重視': 4,
+      '偏誤': 5, '語料庫': 5, '對比': 5, '基準': 5, '策略': 5, '情境': 5, '融入': 5, '培養': 5, '掌握': 5, '探索': 5, '跨文化': 5, '教學法': 5, '實踐': 5, '核心': 5
+    };
+
+    const TBCL_SAMPLES = [
+      {
+        label: `基礎生活：週末逛夜市（第1–2級）`,
+        text: `今天晚上天氣很好，我和朋友一起去逛夜市。夜市裡有很多好吃的小吃，我買了一杯珍珠奶茶，他吃了一碗牛肉麵。我們都覺得台灣的夜市很熱鬧，也非常好玩。`
+      },
+      {
+        label: `進階情境：台南文化體驗（第3–4級）`,
+        text: `這次去台南旅遊，我們提前預約了傳統手作體驗，也坐高鐵看沿途風景。雖然天氣稍微熱了一點，但那裡的環境很安靜，老師建議我們多觀察當地人的生活習慣，留下深刻印象。`
+      },
+      {
+        label: `高階專業：AI 融入華語教學（第5–7級）`,
+        text: `在華語教學備課的過程中，教師可以參考語料庫與臺灣華語文能力基準，進行教材對比與偏誤分析，設計高互動性的跨文化情境任務，確實提升學生的口語表達效率。`
+      }
+    ];
+
+    const INFOGAP_SCENARIOS = [
+      {
+        id: `trip`,
+        name: `週末台南小旅行`,
+        level: `TBCL 第2–3級`,
+        goal: `練習「幾點出發、怎麼去、去哪裡、吃什麼」的疑問句與資訊確認`,
+        headers: [`項目`, `週六上午`, `週六下午`, `交通方式`, `必吃美食`],
+        rowA: [`學生 A 行程`, `08:30 搭高鐵`, `[ ? ]（請問夥伴）`, `高鐵 + 租機車`, `[ ? ]（請問夥伴）`],
+        rowB: [`學生 B 行程`, `[ ? ]（請問夥伴）`, `14:00 逛安平老街`, `[ ? ]（請問夥伴）`, `牛肉湯、草莓大福`],
+        promptsA: [`「我們星期六下午要去哪裡？」`, `「你有推薦什麼必吃美食嗎？」`],
+        promptsB: [`「我們星期六上午幾點集合？」`, `「我們怎麼去台南呢？」`]
+      },
+      {
+        id: `cafe`,
+        name: `草莓咖啡廳點餐與預約`,
+        level: `TBCL 第2級`,
+        goal: `練習數量詞、時間表達與禮貌詢問句型`,
+        headers: [`項目`, `預約時間`, `座位區域`, `招牌甜點`, `飲品折扣`],
+        rowA: [`訂位資訊`, `星期天 15:00`, `[ ? ]（請問夥伴）`, `草莓鮮奶油千層`, `[ ? ]（請問夥伴）`],
+        rowB: [`店內公告`, `[ ? ]（請問夥伴）`, `靠窗沙發區 2 號桌`, `[ ? ]（請問夥伴）`, `搭配熱拿鐵折 30 元`],
+        promptsA: [`「請問我們預約的座位在哪一區？」`, `「點甜點搭配飲料有折扣嗎？」`],
+        promptsB: [`「請問訂位是星期幾幾點？」`, `「今天最推薦哪一款招牌甜點？」`]
+      },
+      {
+        id: `clinic`,
+        name: `學校保健室掛號與看診`,
+        level: `TBCL 第3級`,
+        goal: `練習描述症狀、詢問服藥時間與就醫流程`,
+        headers: [`項目`, `病人症狀`, `看診診間`, `醫師建議`, `領藥窗口`],
+        rowA: [`病患小卡`, `喉嚨痛、有點發燒`, `[ ? ]（請問護理師）`, `多喝溫水、休息兩天`, `[ ? ]（請問護理師）`],
+        rowB: [`護理站表單`, `[ ? ]（請問病患）`, `二樓 203 診間`, `[ ? ]（請問病患）`, `一樓藥局 3 號窗口`],
+        promptsA: [`「請問我要去幾樓哪一間診間？」`, `「請問領藥要去哪一個窗口？」`],
+        promptsB: [`「請問你今天哪裡不舒服？」`, `「剛才醫師有說要注意什麼嗎？」`]
+      }
+    ];
+
+    const HANZI_DICT = {
+      '休': {
+        category: `會意字`,
+        structure: `左右結構`,
+        strokes: 6,
+        pinyin: `xiū`,
+        parts: [
+          { char: `亻`, name: `人部`, meaning: `一個人` },
+          { char: `木`, name: `木部`, meaning: `一棵大樹` }
+        ],
+        story: `走累的旅人「亻」靠在大樹「木」旁邊乘涼歇息，就是「休息」的「休」。`,
+        tip: `左邊「亻」窄長站穩，右邊「木」的撇捺舒展開來，像大樹張開樹蔭。`
+      },
+      '明': {
+        category: `會意字`,
+        structure: `左右結構`,
+        strokes: 8,
+        pinyin: `míng`,
+        parts: [
+          { char: `日`, name: `日部`, meaning: `白天的太陽` },
+          { char: `月`, name: `月部`, meaning: `夜晚的月亮` }
+        ],
+        story: `太陽「日」和月亮「月」輪流照亮天空，代表明亮、明白，也是「明天」的「明」。`,
+        tip: `左邊「日」偏小偏上，右邊「月」修長落地，兩邊對齊更有節奏感。`
+      },
+      '好': {
+        category: `會意字`,
+        structure: `左右結構`,
+        strokes: 6,
+        pinyin: `hǎo`,
+        parts: [
+          { char: `女`, name: `女部`, meaning: `溫柔的媽媽` },
+          { char: `子`, name: `子部`, meaning: `可愛的孩子` }
+        ],
+        story: `媽媽「女」抱著小寶寶「子」微笑的樣子，代表幸福、美好，就是「好」。`,
+        tip: `「女」字旁第三筆變為「提」，不超過右邊，讓給「子」字。`
+      },
+      '家': {
+        category: `會意字`,
+        structure: `上下結構`,
+        strokes: 10,
+        pinyin: `jiā`,
+        parts: [
+          { char: `宀`, name: `宀部`, meaning: `遮風避雨的屋頂` },
+          { char: `豕`, name: `豕部`, meaning: `古代養在屋裡的小豬` }
+        ],
+        story: `古代人們在屋頂「宀」底下飼養小豬「豕」，代表安居樂業、溫暖的家。`,
+        tip: `「宀」的寶蓋頭要寬大罩住下方，「豕」的三撇向左平行整齊。`
+      },
+      '森': {
+        category: `會意字`,
+        structure: `品字結構`,
+        strokes: 12,
+        pinyin: `sēn`,
+        parts: [
+          { char: `木`, name: `木部`, meaning: `一棵樹（上方）` },
+          { char: `林`, name: `二木成林`, meaning: `兩棵樹在一起` }
+        ],
+        story: `一棵是「木」，兩棵並排是「林」，三棵大樹聚在一起就是茂密的「森」林！`,
+        tip: `上方「木」捺筆舒展，左下「木」的捺改為點，避免和右下碰撞。`
+      },
+      '想': {
+        category: `形聲字`,
+        structure: `上下結構`,
+        strokes: 13,
+        pinyin: `xiǎng`,
+        parts: [
+          { char: `相`, name: `聲旁`, meaning: `表讀音（xiāng）與看著影像` },
+          { char: `心`, name: `心部・形旁`, meaning: `用心理會、思念` }
+        ],
+        story: `眼睛看著腦海裡的畫面「相」，放在「心」裡細細思念，就是「想」。`,
+        tip: `上半部「相」左右緊湊，下半部「心」字底的臥鉤要平穩托住上方。`
+      }
+    };
+
+    const TONE_DATA = {
+      't2_t3': {
+        title: `二聲（陽平 35）vs. 三聲（上聲 214）最小對立體`,
+        rule: `學習者最常把二聲「往上揚」和三聲「先降後揚」搞混。練習時先拉長二聲起點（35），再讓三聲壓低喉頭（214/21）！`,
+        pairs: [
+          { a: `糖 (táng)`, aMeaning: `sugar / candy`, b: `躺 (tǎng)`, bMeaning: `to lie down`, toneA: 2, toneB: 3 },
+          { a: `梅 (méi)`, aMeaning: `plum / berry`, b: `美 (měi)`, bMeaning: `beautiful`, toneA: 2, toneB: 3 },
+          { a: `鞋 (xié)`, aMeaning: `shoes`, b: `寫 (xiě)`, bMeaning: `to write`, toneA: 2, toneB: 3 },
+          { a: `無 (wú)`, aMeaning: `without`, b: `五 (wǔ)`, bMeaning: `five`, toneA: 2, toneB: 3 }
+        ]
+      },
+      'bu_sandhi': {
+        title: `「不 (bù)」的變調規則練習`,
+        rule: `「不」原本是四聲（bù）：在四聲字前面會變成二聲（bú），例如「不去 bú qù」；在其他聲調前維持四聲（bù）。`,
+        pairs: [
+          { a: `不吃 (bù chī)`, aMeaning: `不＋一聲 → 維持四聲`, b: `不去 (bú qù)`, bMeaning: `不＋四聲 → 變調為二聲`, toneA: 4, toneB: 2 },
+          { a: `不來 (bù lái)`, aMeaning: `不＋二聲 → 維持四聲`, b: `不錯 (bú cuò)`, bMeaning: `不＋四聲 → 變調為二聲`, toneA: 4, toneB: 2 },
+          { a: `不好 (bù hǎo)`, aMeaning: `不＋三聲 → 維持四聲`, b: `對不起 (duì bu qǐ)`, bMeaning: `夾在中間常讀輕聲`, toneA: 4, toneB: 2 }
+        ]
+      },
+      'yi_sandhi': {
+        title: `「一 (yī)」的變調規則練習`,
+        rule: `單獨數數或序數讀一聲（yī）；在四聲前變二聲（yí，一個 yí gè）；在一、二、三聲前變四聲（yì，一天 yì tiān）。`,
+        pairs: [
+          { a: `第一 (dì yī)`, aMeaning: `序數 → 維持一聲`, b: `一個 (yí gè)`, bMeaning: `一＋四聲 → 變二聲`, toneA: 1, toneB: 2 },
+          { a: `一天 (yì tiān)`, aMeaning: `一＋一聲 → 變四聲`, b: `一樣 (yí yàng)`, bMeaning: `一＋四聲 → 變二聲`, toneA: 4, toneB: 2 },
+          { a: `一起 (yì qǐ)`, aMeaning: `一＋三聲 → 變四聲`, b: `一會兒 (yí huìr)`, bMeaning: `一＋四聲 → 變二聲`, toneA: 4, toneB: 2 }
+        ]
+      },
+      't3_sandhi': {
+        title: `三聲連讀變調（3 + 3 → 2 + 3）`,
+        rule: `兩個三聲連在一起時，第一個三聲會變調讀成二聲（35），第二個保留三聲（214 / 21），例如「你好 nǐ hǎo → ní hǎo」。`,
+        pairs: [
+          { a: `你好 (ní hǎo)`, aMeaning: `nǐ hǎo → 前字讀二聲`, b: `水果 (shuí guǒ)`, bMeaning: `shuǐ guǒ → 前字讀二聲`, toneA: 2, toneB: 2 },
+          { a: `草莓很美 (cǎo méi hén měi)`, aMeaning: `「很」在「美」前讀二聲`, b: `我想買 (wó xiáng mǎi)`, bMeaning: `三字連讀：2 + 2 + 3`, toneA: 2, toneB: 2 }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. Application State (Persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      user: {
+        loggedIn: false,
+        name: `訪客華語教師`,
+        email: ``,
+        school: `草莓線上華語教室`,
+        role: `尚未登入 · 單機備課模式`
+      },
+      settings: {
+        defaultLevel: `第2級（基礎）`,
+        aiTarget: `ChatGPT / Claude 簡報大綱`
+      },
+      activeTool: `vocab`,
+      drawerFilter: `all`,
+      toolInputs: {
+        vocab: { words: `預約, 體驗, 稍微`, level: `第3級（進階基礎）`, context: `台灣旅遊與餐廳對話`, style: `日系簡約插畫` },
+        grammar: { name: `把字句`, target: `大學部外籍生`, extra: `結合教室實物與生活動作` },
+        visual: { word: `珍珠奶茶`, platform: `Midjourney / DALL-E 繪圖`, style: `日系粉彩手繪插畫` },
+        tbcl: { text: TBCL_SAMPLES[0].text },
+        infogap: { scenarioId: `trip`, viewMode: `both` },
+        hanzi: { char: `休` },
+        tone: { mode: `t2_t3`, quizIdx: 0 }
+      },
+      history: []
+    };
+
+    let toastTimer = null;
+
+    // =========================================================================
+    // 3. Persistence Layer (window.notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          console.warn(`State persistence skipped:`, err);
+        }
+      }
+    }
+
+    async function loadInitialState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.user) appState.user = Object.assign({}, appState.user, saved.user);
+            if (saved.settings) appState.settings = Object.assign({}, appState.settings, saved.settings);
+            if (saved.activeTool && TOOL_META[saved.activeTool]) appState.activeTool = saved.activeTool;
+            if (saved.toolInputs) {
+              Object.keys(appState.toolInputs).forEach(function (k) {
+                if (saved.toolInputs[k]) {
+                  appState.toolInputs[k] = Object.assign({}, appState.toolInputs[k], saved.toolInputs[k]);
+                }
+              });
+            }
+            if (Array.isArray(saved.history)) appState.history = saved.history;
+          }
+        } catch (err) {
+          console.warn(`Failed to load saved state:`, err);
+        }
+      }
+
+      if (appState.history.length === 0) {
+        // Seed one helpful starter sample only if totally empty? Better: keep empty or let user see clear empty state, OR provide quick sample button inside drawer.
+      }
+      renderAuthUI();
+      updateHistoryBadge();
+      selectTool(appState.activeTool, false, true);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // 4. Utility & UI Helpers
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById(`toast-banner`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`show`);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove(`show`);
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function refreshLucideIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(successMsg || `已複製到剪貼簿！`);
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        showToast(successMsg || `已複製到剪貼簿！`);
+      } catch (e) {
+        showToast(`複製失敗，請手動選取文字`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadTxtFile(filename, content) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        showToast(`已下載 ${filename}`);
+        return;
+      }
+      const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`已下載 ${filename}`);
+    }
+
+    // =========================================================================
+    // 5. Navbar, Dropdown & Google Auth Modal
+    // =========================================================================
+    function toggleProfileDropdown() {
+      const menu = document.getElementById(`profile-dropdown`);
+      const btn = document.getElementById(`profile-trigger-btn`);
+      if (!menu || !btn) return;
+      const isOpen = menu.classList.contains(`open`);
+      menu.classList.toggle(`open`, !isOpen);
+      btn.setAttribute(`aria-expanded`, String(!isOpen));
+    }
+
+    function closeProfileDropdown() {
+      const menu = document.getElementById(`profile-dropdown`);
+      const btn = document.getElementById(`profile-trigger-btn`);
+      if (menu) menu.classList.remove(`open`);
+      if (btn) btn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function renderAuthUI() {
+      const nameEl = document.getElementById(`nav-display-name`);
+      const statusEl = document.getElementById(`nav-user-status`);
+      const authBtnText = document.getElementById(`google-auth-btn-text`);
+      const dropAuthText = document.getElementById(`dropdown-auth-text`);
+
+      if (appState.user.loggedIn) {
+        if (nameEl) nameEl.textContent = appState.user.name;
+        if (statusEl) statusEl.textContent = `${appState.user.email} · 已同步`;
+        if (authBtnText) authBtnText.textContent = `已登入 Google`;
+        if (dropAuthText) dropAuthText.textContent = `登出帳號 (Logout)`;
+      } else {
+        if (nameEl) nameEl.textContent = `訪客華語教師`;
+        if (statusEl) statusEl.textContent = `尚未登入 · 單機備課模式`;
+        if (authBtnText) authBtnText.textContent = `使用 Google 登入`;
+        if (dropAuthText) dropAuthText.textContent = `使用 Google 登入`;
+      }
+    }
+
+    function openGoogleLoginModal() {
+      closeProfileDropdown();
+      const modal = document.getElementById(`auth-modal`);
+      const heading = document.getElementById(`modal-heading`);
+      const body = document.getElementById(`modal-body`);
+      if (!modal || !heading || !body) return;
+
+      if (appState.user.loggedIn) {
+        openAccountModal(`profile`);
+        return;
+      }
+
+      heading.textContent = `使用 Google 帳號登入`;
+      body.innerHTML = `
+        <p style="margin:0;color:var(--on-surface-variant);font-size:0.9rem;">
+          登入 Strawberry 草莓華語備課室後，您的教案生成紀錄與「我的教學作品」將會與帳號綁定並持久保存於工作區。
+        </p>
+        <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+          <button type="button" class="account-choice" onclick="loginWithPresetAccount('林小莓老師 (Mei Lin)', 'meilin.tcsl@gmail.com', '台北草莓華語中心')">
+            <span class="avatar-circle" style="width:42px;height:42px;font-weight:800;color:var(--primary-accessible);">莓</span>
+            <span>
+              <strong style="display:block;">林小莓老師 (Mei Lin)</strong>
+              <span style="font-size:0.82rem;color:var(--on-surface-variant);">meilin.tcsl@gmail.com · 台北草莓華語中心</span>
+            </span>
+          </button>
+          <button type="button" class="account-choice" onclick="loginWithPresetAccount('陳柏翰老師 (Po-Han Chen)', 'pohan.mandarin@gmail.com', '海外華語數位學苑')">
+            <span class="avatar-circle" style="width:42px;height:42px;font-weight:800;color:var(--primary-accessible);">陳</span>
+            <span>
+              <strong style="display:block;">陳柏翰老師 (Po-Han Chen)</strong>
+              <span style="font-size:0.82rem;color:var(--on-surface-variant);">pohan.mandarin@gmail.com · 海外華語數位學苑</span>
+            </span>
+          </button>
+        </div>
+        <div style="border-top:1px dashed var(--outline-variant);padding-top:var(--space-md);display:flex;flex-direction:column;gap:var(--space-sm);">
+          <div class="field-group">
+            <label class="field-label" for="custom-google-name">或輸入自訂教師名稱</label>
+            <input type="text" id="custom-google-name" class="input-control" value="王心怡老師" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="custom-google-email">Google 信箱</label>
+            <input type="email" id="custom-google-email" class="input-control" value="teacher@example.com" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="loginWithCustomAccount()">確認登入並同步</button>
+        </div>
+      `;
+      modal.classList.add(`open`);
+    }
+
+    function loginWithPresetAccount(name, email, school) {
+      appState.user = { loggedIn: true, name: name, email: email, school: school, role: `${email} · 已同步` };
+      renderAuthUI();
+      persistState();
+      closeModal();
+      showToast(`歡迎回來，${name}！`);
+    }
+
+    function loginWithCustomAccount() {
+      const nameInput = document.getElementById(`custom-google-name`);
+      const emailInput = document.getElementById(`custom-google-email`);
+      const name = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : `草莓教師`;
+      const email = (emailInput && emailInput.value.trim()) ? emailInput.value.trim() : `teacher@example.com`;
+      loginWithPresetAccount(name, email, `Strawberry 華語教師社群`);
+    }
+
+    function handleDropdownAuthAction() {
+      closeProfileDropdown();
+      if (appState.user.loggedIn) {
+        appState.user = {
+          loggedIn: false,
+          name: `訪客華語教師`,
+          email: ``,
+          school: `草莓線上華語教室`,
+          role: `尚未登入 · 單機備課模式`
+        };
+        renderAuthUI();
+        persistState();
+        showToast(`已登出帳號`);
+      } else {
+        openGoogleLoginModal();
+      }
+    }
+
+    function openAccountModal(tab) {
+      closeProfileDropdown();
+      const modal = document.getElementById(`auth-modal`);
+      const heading = document.getElementById(`modal-heading`);
+      const body = document.getElementById(`modal-body`);
+      if (!modal || !heading || !body) return;
+
+      if (tab === `profile`) {
+        heading.textContent = `個人檔案 (Profile)`;
+        const worksCount = appState.history.filter(function (h) { return h.starred; }).length;
+        body.innerHTML = `
+          <div style="display:flex;align-items:center;gap:var(--space-md);background:var(--surface-container);padding:var(--space-md);border-radius:var(--rounded);">
+            <span class="avatar-circle" style="width:54px;height:54px;font-size:1.3rem;font-weight:900;color:var(--primary-accessible);">🍓</span>
+            <div>
+              <strong style="font-size:1.05rem;">${escapeHtml(appState.user.name)}</strong>
+              <div style="font-size:0.85rem;color:var(--on-surface-variant);">${escapeHtml(appState.user.email || `尚未綁定 Google 信箱`)}</div>
+              <div style="font-size:0.82rem;color:var(--secondary-ink);margin-top:2px;">${escapeHtml(appState.user.school)}</div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="vocab-mini-card">
+              <div class="field-hint">累積備課紀錄</div>
+              <div style="font-size:1.5rem;font-weight:900;color:var(--primary-accessible);">${appState.history.length} 筆</div>
+            </div>
+            <div class="vocab-mini-card">
+              <div class="field-hint">收藏教學作品</div>
+              <div style="font-size:1.5rem;font-weight:900;color:var(--positive);">${worksCount} 件</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:var(--space-sm);">
+            ${appState.user.loggedIn
+              ? `<button type="button" class="btn btn-soft" onclick="handleDropdownAuthAction();closeModal();">登出帳號</button>`
+              : `<button type="button" class="btn btn-primary" onclick="openGoogleLoginModal()">使用 Google 登入</button>`}
+          </div>
+        `;
+      } else {
+        heading.textContent = `偏好設定 (Settings)`;
+        body.innerHTML = `
+          <div class="field-group">
+            <label class="field-label" for="setting-default-level">預設教學 TBCL 等級</label>
+            <select id="setting-default-level" class="select-control">
+              <option value="第1級（基礎入門）" ${appState.settings.defaultLevel === `第1級（基礎入門）` ? `selected` : ``}>第1級（基礎入門）</option>
+              <option value="第2級（基礎）" ${appState.settings.defaultLevel === `第2級（基礎）` ? `selected` : ``}>第2級（基礎）</option>
+              <option value="第3級（進階基礎）" ${appState.settings.defaultLevel === `第3級（進階基礎）` ? `selected` : ``}>第3級（進階基礎）</option>
+              <option value="第4級（中級）" ${appState.settings.defaultLevel === `第4級（中級）` ? `selected` : ``}>第4級（中級）</option>
+              <option value="第5級（中高級）" ${appState.settings.defaultLevel === `第5級（中高級）` ? `selected` : ``}>第5級（中高級）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="setting-ai-target">常用 AI 簡報工具</label>
+            <select id="setting-ai-target" class="select-control">
+              <option value="ChatGPT / Claude 簡報大綱" ${appState.settings.aiTarget === `ChatGPT / Claude 簡報大綱` ? `selected` : ``}>ChatGPT / Claude 簡報大綱</option>
+              <option value="Gamma AI 自動簡報" ${appState.settings.aiTarget === `Gamma AI 自動簡報` ? `selected` : ``}>Gamma AI 自動簡報</option>
+              <option value="Canva 魔法設計" ${appState.settings.aiTarget === `Canva 魔法設計` ? `selected` : ``}>Canva 魔法設計</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="savePreferences()">儲存偏好設定</button>
+        `;
+      }
+      modal.classList.add(`open`);
+    }
+
+    function savePreferences() {
+      const lv = document.getElementById(`setting-default-level`);
+      const ai = document.getElementById(`setting-ai-target`);
+      if (lv) appState.settings.defaultLevel = lv.value;
+      if (ai) appState.settings.aiTarget = ai.value;
+      persistState();
+      closeModal();
+      showToast(`已更新教師偏好設定`);
+      selectTool(appState.activeTool, false, true);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById(`auth-modal`);
+      if (modal) modal.classList.remove(`open`);
+    }
+
+    // =========================================================================
+    // 6. Tool Selection & Workspace Router
+    // =========================================================================
+    function selectTool(toolKey, shouldScroll, skipSave) {
+      if (!TOOL_META[toolKey]) toolKey = `vocab`;
+      appState.activeTool = toolKey;
+
+      Object.keys(TOOL_META).forEach(function (k) {
+        const card = document.getElementById(`card-${k}`);
+        if (card) {
+          const isActive = (k === toolKey);
+          card.classList.toggle(`active`, isActive);
+          card.setAttribute(`aria-selected`, String(isActive));
+        }
+      });
+
+      const meta = TOOL_META[toolKey];
+      const titleEl = document.getElementById(`ws-title`);
+      const subEl = document.getElementById(`ws-subtitle`);
+      const iconBadge = document.getElementById(`ws-icon-badge`);
+      if (titleEl) titleEl.textContent = meta.title;
+      if (subEl) subEl.textContent = meta.subtitle;
+      if (iconBadge) {
+        iconBadge.innerHTML = `<i data-lucide="${meta.icon}" style="width:22px;height:22px;" aria-hidden="true"></i>`;
+      }
+
+      renderToolWorkspace(toolKey);
+      refreshLucideIcons();
+      if (!skipSave) persistState();
+
+      if (shouldScroll) {
+        const ws = document.getElementById(`workspace-section`);
+        if (ws) ws.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function renderToolWorkspace(toolKey) {
+      const body = document.getElementById(`workspace-body`);
+      if (!body) return;
+
+      if (toolKey === `vocab`) renderVocabTool(body);
+      else if (toolKey === `grammar`) renderGrammarTool(body);
+      else if (toolKey === `visual`) renderVisualTool(body);
+      else if (toolKey === `tbcl`) renderTbclTool(body);
+      else if (toolKey === `infogap`) renderInfoGapTool(body);
+      else if (toolKey === `hanzi`) renderHanziTool(body);
+      else if (toolKey === `tone`) renderToneTool(body);
+    }
+
+    // -------------------------------------------------------------------------
+    // Tool 1: 生詞簡報提示詞生成器
+    // -------------------------------------------------------------------------
+    function renderVocabTool(container) {
+      const state = appState.toolInputs.vocab;
+      container.innerHTML = `
+        <div class="workspace-split">
+          <div class="form-panel">
+            <div class="field-group">
+              <label class="field-label" for="vocab-words-input">
+                <span>目標生詞（請以逗號分隔）</span>
+                <span class="field-hint">支援內建預覽或自訂新詞</span>
+              </label>
+              <input type="text" id="vocab-words-input" class="input-control" value="${escapeHtml(state.words)}" oninput="updateVocabState()" />
+              <div class="preset-strip" style="margin-top:4px;">
+                <button type="button" class="preset-pill" onclick="applyVocabPreset('預約, 體驗, 稍微')">旅遊預約組</button>
+                <button type="button" class="preset-pill" onclick="applyVocabPreset('逛夜市, 建議, 環境')">台灣生活組</button>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="vocab-level-select">TBCL / TOCFL 等級</label>
+                <select id="vocab-level-select" class="select-control" onchange="updateVocabState()">
+                  <option value="第1級（基礎入門）" ${state.level === `第1級（基礎入門）` ? `selected` : ``}>第1級（基礎入門）</option>
+                  <option value="第2級（基礎）" ${state.level === `第2級（基礎）` ? `selected` : ``}>第2級（基礎）</option>
+                  <option value="第3級（進階基礎）" ${state.level === `第3級（進階基礎）` ? `selected` : ``}>第3級（進階基礎）</option>
+                  <option value="第4級（中級）" ${state.level === `第4級（中級）` ? `selected` : ``}>第4級（中級）</option>
+                  <option value="第5級（中高級）" ${state.level === `第5級（中高級）` ? `selected` : ``}>第5級（中高級）</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="vocab-style-select">簡報版面風格</label>
+                <select id="vocab-style-select" class="select-control" onchange="updateVocabState()">
+                  <option value="日系簡約插畫" ${state.style === `日系簡約插畫` ? `selected` : ``}>日系簡約插畫</option>
+                  <option value="台灣生活實境照片" ${state.style === `台灣生活實境照片` ? `selected` : ``}>台灣生活實境照片</option>
+                  <option value="四格情境漫畫" ${state.style === `四格情境漫畫` ? `selected` : ``}>四格情境漫畫</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="vocab-context-input">教學情境與主題</label>
+              <input type="text" id="vocab-context-input" class="input-control" value="${escapeHtml(state.context)}" oninput="updateVocabState()" />
+            </div>
+          </div>
+
+          <div class="output-panel">
+            <div class="preview-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+                <strong>生詞簡報卡片即時預覽</strong>
+                <span class="tool-tag">${escapeHtml(state.level)}</span>
+              </div>
+              <div class="vocab-cards-grid" id="vocab-cards-preview"></div>
+            </div>
+            <div class="preview-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);">
+                <strong>AI 簡報提示詞（${escapeHtml(appState.settings.aiTarget)}）</strong>
+                <button type="button" class="btn btn-primary" style="min-height:36px;padding:4px 14px;" onclick="copyVocabPrompt()">複製提示詞</button>
+              </div>
+              <div class="prompt-box" id="vocab-prompt-output"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      computeVocabOutput();
+    }
+
+    function applyVocabPreset(words) {
+      const inp = document.getElementById(`vocab-words-input`);
+      if (inp) inp.value = words;
+      updateVocabState();
+    }
+
+    function updateVocabState() {
+      const w = document.getElementById(`vocab-words-input`);
+      const lv = document.getElementById(`vocab-level-select`);
+      const st = document.getElementById(`vocab-style-select`);
+      const ctx = document.getElementById(`vocab-context-input`);
+      if (w) appState.toolInputs.vocab.words = w.value;
+      if (lv) appState.toolInputs.vocab.level = lv.value;
+      if (st) appState.toolInputs.vocab.style = st.value;
+      if (ctx) appState.toolInputs.vocab.context = ctx.value;
+      computeVocabOutput();
+      persistState();
+    }
+
+    function buildVocabPromptText() {
+      const s = appState.toolInputs.vocab;
+      const list = s.words.split(/[,，、\s]+/).filter(Boolean).join(`、`) || `預約`;
+      return `請擔任資深華語教師（TCSL），為「${s.level}」的學習者設計一份生詞教學簡報大綱（適用 ${appState.settings.aiTarget}）。\n\n【目標生詞】：${list}\n【教學情境】：${s.context}\n【視覺風格】：${s.style}\n\n請為每個生詞製作獨立投影片，必須包含：\n1. 詞彙、詞性、漢語拼音、注音符號及英文釋義\n2. 至少 3 組「TBCL 常見搭配詞 (Collocations)」\n3. 符合台灣生活情境的對話例句 2 句（標註目標詞）\n4. 課堂互動提問 1 題與插圖畫面描述建議。`;
+    }
+
+    function computeVocabOutput() {
+      const s = appState.toolInputs.vocab;
+      const words = s.words.split(/[,，、]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      const cardsEl = document.getElementById(`vocab-cards-preview`);
+      const promptEl = document.getElementById(`vocab-prompt-output`);
+
+      if (cardsEl) {
+        if (words.length === 0) {
+          cardsEl.innerHTML = `<div class="field-hint">請於左側輸入至少一個生詞，系統將自動產生教學預覽卡。</div>`;
+        } else {
+          cardsEl.innerHTML = words.slice(0, 6).map(function (w) {
+            const info = VOCAB_DICT[w] || {
+              pinyin: `（依生詞自動標註拼音）`,
+              zhuyin: `注音標記`,
+              pos: `生詞`,
+              coll: `${w}一下、學習「${w}」`,
+              ex: `在「${s.context}」中，我們常會用到「${w}」。`,
+              en: `contextual vocabulary`
+            };
+            return `
+              <div class="vocab-mini-card">
+                <div>
+                  <span class="vocab-word">${escapeHtml(w)}</span>
+                  <span class="vocab-pos">${escapeHtml(info.pos)}</span>
+                </div>
+                <div class="vocab-pinyin">${escapeHtml(info.pinyin)} · ${escapeHtml(info.zhuyin)}</div>
+                <div style="font-size:0.8rem;color:var(--on-surface-variant);margin:4px 0;">${escapeHtml(info.en)}</div>
+                <div style="font-size:0.82rem;margin-top:6px;"><strong>搭配詞：</strong>${escapeHtml(info.coll)}</div>
+                <div style="font-size:0.82rem;margin-top:4px;"><strong>例句：</strong>${escapeHtml(info.ex)}</div>
+              </div>
+            `;
+          }).join(``);
+        }
+      }
+      if (promptEl) promptEl.textContent = buildVocabPromptText();
+    }
+
+    function copyVocabPrompt() {
+      copyTextToClipboard(buildVocabPromptText(), `已複製生詞簡報 AI 提示詞！`);
+    }
+
+    // -------------------------------------------------------------------------
+    // Tool 2: 語法點簡報提示詞生成器
+    // -------------------------------------------------------------------------
+    function renderGrammarTool(container) {
+      const state = appState.toolInputs.grammar;
+      const preset = GRAMMAR_PRESETS.find(function (g) { return g.name === state.name; }) || GRAMMAR_PRESETS[0];
+
+      container.innerHTML = `
+        <div class="workspace-split">
+          <div class="form-panel">
+            <div class="field-group">
+              <span class="field-label">快速選擇高頻語法點</span>
+              <div class="preset-strip">
+                ${GRAMMAR_PRESETS.map(function (g) {
+                  return `<button type="button" class="preset-pill ${g.name === state.name ? `selected` : ``}" onclick="selectGrammarPreset('${g.name}')">${escapeHtml(g.name)}</button>`;
+                }).join(``)}
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="grammar-name-input">語法點名稱</label>
+              <input type="text" id="grammar-name-input" class="input-control" value="${escapeHtml(state.name)}" oninput="updateGrammarState()" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="grammar-target-input">授課對象</label>
+              <input type="text" id="grammar-target-input" class="input-control" value="${escapeHtml(state.target)}" oninput="updateGrammarState()" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="grammar-extra-input">偏誤重點或補充說明</label>
+              <textarea id="grammar-extra-input" class="textarea-control" oninput="updateGrammarState()">${escapeHtml(state.extra)}</textarea>
+            </div>
+          </div>
+
+          <div class="output-panel">
+            <div class="preview-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <strong>語法教學公式與偏誤診斷</strong>
+                <span class="tool-tag">${escapeHtml(preset.level)}</span>
+              </div>
+              <div class="vocab-mini-card">
+                <div style="font-weight:800;color:var(--primary-accessible);margin-bottom:4px;">📐 結構公式</div>
+                <div>${escapeHtml(preset.formula)}</div>
+              </div>
+              <div class="vocab-mini-card" style="background:var(--warning-bg);border-color:var(--warning);">
+                <div style="font-weight:800;color:var(--warning);margin-bottom:4px;">⚠️ 學習者常見偏誤與修正</div>
+                <div style="font-size:0.88rem;">${escapeHtml(preset.error)}</div>
+                <div style="font-size:0.88rem;margin-top:4px;color:var(--on-surface);"><strong>修正建議：</strong>${escapeHtml(preset.correction)}</div>
+              </div>
+              <div class="vocab-mini-card">
+                <div style="font-weight:800;color:var(--positive);margin-bottom:4px;">💬 情境對話與演練</div>
+                <div style="white-space:pre-line;font-size:0.88rem;">${escapeHtml(preset.dialogue)}</div>
+                <div style="font-size:0.85rem;margin-top:8px;padding-top:6px;border-top:1px dashed var(--outline-variant);"><strong>隨堂練習：</strong>${escapeHtml(preset.drill)}</div>
+              </div>
+            </div>
+
+            <div class="preview-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <strong>AI 語法簡報生成提示詞</strong>
+                <button type="button" class="btn btn-primary" style="min-height:36px;padding:4px 14px;" onclick="copyGrammarPrompt()">複製提示詞</button>
+              </div>
+              <div class="prompt-box" id="grammar-prompt-output"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      computeGrammarPrompt();
+    }
+
+    function selectGrammarPreset(name) {
+      appState.toolInputs.grammar.name = name;
+      persistState();
+      renderToolWorkspace(`grammar`);
+    }
+
+    function updateGrammarState() {
+      const n = document.getElementById(`grammar-name-input`);
+      const t = document.getElementById(`grammar-target-input`);
+      const e = document.getElementById(`grammar-extra-input`);
+      if (n) appState.toolInputs.grammar.name = n.value;
+      if (t) appState.toolInputs.grammar.target = t.value;
+      if (e) appState.toolInputs.grammar.extra = e.value;
+      computeGrammarPrompt();
+      persistState();
+    }
+
+    function buildGrammarPromptText() {
+      const s = appState.toolInputs.grammar;
+      const preset = GRAMMAR_PRESETS.find(function (g) { return g.name === s.name; });
+      const errNote = preset ? preset.error : `請分析常見母語負遷移偏誤`;
+      return `請為「${s.target}」設計一份以「${s.name}」為核心的華語語法教學簡報（依據 TBCL 語法分級架構）。\n\n【簡報頁面架構】：\n1. 情境導入頁：設計一段自然生活對話引起動機\n2. 結構公式頁：用色塊拆解「${s.name}」句型順序${preset ? `（參考：${preset.formula}）` : ``}\n3. 偏誤分析頁（Error Analysis）：${errNote}\n4. 漸進式操練：機械替換練習 → 圖片造句 → 任務型口語問答\n5. 教師額外要求：${s.extra}`;
+    }
+
+    function computeGrammarPrompt() {
+      const el = document.getElementById(`grammar-prompt-output`);
+      if (el) el.textContent = buildGrammarPromptText();
+    }
+
+    function copyGrammarPrompt() {
+      copyTextToClipboard(buildGrammarPromptText(), `已複製語法簡報 AI 提示詞！`);
+    }
+
+    // -------------------------------------------------------------------------
+    // Tool 3: 生詞示意表徵圖／影片生成器
+    // -------------------------------------------------------------------------
+    function getVisualSvgArt(iconKey) {
+      if (iconKey === `boba`) {
+        return `<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true">
+          <path d="M38 36H82L75 102H45L38 36Z" fill="#FCECEF" stroke="#965463" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M41 56H79L75 100H45L41 56Z" fill="#F8DDE2"/>
+          <rect x="34" y="30" width="52" height="8" rx="4" fill="#ECA9B8" stroke="#965463" stroke-width="2.5"/>
+          <path d="M62 12L58 84" stroke="#7FA37C" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="52" cy="88" r="4.5" fill="#4E2A35"/><circle cx="63" cy="91" r="4.5" fill="#4E2A35"/><circle cx="70" cy="85" r="4.5" fill="#4E2A35"/><circle cx="56" cy="79" r="4.5" fill="#4E2A35"/>
+        </svg>`;
+      }
+      if (iconKey === `train`) {
+        return `<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true">
+          <rect x="18" y="42" width="84" height="36" rx="16" fill="#FFF8F5" stroke="#965463" stroke-width="3"/>
+          <path d="M22 64H100" stroke="#ECA9B8" stroke-width="5"/>
+          <rect x="32" y="50" width="18" height="10" rx="3" fill="#F8DDE2" stroke="#965463" stroke-width="2"/>
+          <rect x="56" y="50" width="18" height="10" rx="3" fill="#F8DDE2" stroke="#965463" stroke-width="2"/>
+          <circle cx="88" cy="55" r="4" fill="#7FA37C"/>
+          <path d="M16 86H104" stroke="#B87986" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (iconKey === `market`) {
+        return `<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true">
+          <path d="M24 44L34 26H86L96 44H24Z" fill="#ECA9B8" stroke="#965463" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="28" y="44" width="64" height="50" rx="6" fill="#FFF8F5" stroke="#965463" stroke-width="3"/>
+          <circle cx="42" cy="30" r="7" fill="#F8DDE2" stroke="#965463" stroke-width="2"/>
+          <circle cx="78" cy="30" r="7" fill="#F8DDE2" stroke="#965463" stroke-width="2"/>
+          <rect x="42" y="60" width="36" height="20" rx="6" fill="#FCECEF" stroke="#B87986" stroke-width="2"/>
+        </svg>`;
+      }
+      if (iconKey === `brush`) {
+        return `<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true">
+          <rect x="24" y="24" width="72" height="72" rx="10" fill="#FFF8F5" stroke="#965463" stroke-width="3"/>
+          <path d="M40 46H80M60 36V82M42 66C52 60 68 60 78 66" stroke="#4E2A35" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M76 84L96 36" stroke="#ECA9B8" stroke-width="6" stroke-linecap="round"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true">
+        <path d="M60 30C42 30 32 45 34 62C36 82 50 96 60 96C70 96 84 82 86 62C88 45 78 30 60 30Z" fill="#F8DDE2" stroke="#965463" stroke-width="3"/>
+        <path d="M46 34C50 24 70 24 74 34C66 39 54 39 46 34Z" fill="#7FA37C" stroke="#4E2A35" stroke-width="2.5"/>
+        <circle cx="52" cy="58" r="2.5" fill="#4E2A35"/><circle cx="68" cy="58" r="2.5" fill="#4E2A35"/>
+        <path d="M55 66C58 70 62 70 65 66" stroke="#4E2A35" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function renderVisualTool(container) {
+      const state = appState.toolInputs.visual;
+      const preset = VISUAL_PRESETS.find(function (v) { return v.word === state.word; }) || {
+        word: state.word || `草莓`,
+        pinyin: `cǎo méi（即時閃卡預覽）`,
+        zhuyin: `ㄘㄠˇ ㄇㄟˊ`,
+        strokes: `部首筆畫標註預覽區`,
+        scene: `圍繞「${state.word}」的溫暖台灣日常教學情境`,
+        iconKey: `berry`
+      };
+
+      container.innerHTML = `
+        <div class="workspace-split">
+          <div class="form-panel">
+            <div class="field-group">
+              <span class="field-label">預設生詞情境閃卡</span>
+              <div class="preset-strip">
+                ${VISUAL_PRESETS.map(function (v) {
+                  return `<button type="button" class="preset-pill ${v.word === state.word ? `selected` : ``}" onclick="selectVisualPreset('${v.word}')">${escapeHtml(v.word)}</button>`;
+                }).join(``)}
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="visual-word-input">自訂生詞</label>
+              <input type="text" id="visual-word-input" class="input-control" value="${escapeHtml(state.word)}" oninput="updateVisualState()" />
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="visual-platform-select">生成媒體類型</label>
+                <select id="visual-platform-select" class="select-control" onchange="updateVisualState()">
+                  <option value="Midjourney / DALL-E 繪圖" ${state.platform === `Midjourney / DALL-E 繪圖` ? `selected` : ``}>Midjourney / DALL-E 繪圖</option>
+                  <option value="Sora / Runway 影音" ${state.platform === `Sora / Runway 影音` ? `selected` : ``}>Sora / Runway 影音</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="visual-style-select">美學風格</label>
+                <select id="visual-style-select" class="select-control" onchange="updateVisualState()">
+                  <option value="日系粉彩手繪插畫" ${state.style === `日系粉彩手繪插畫` ? `selected` : ``}>日系粉彩手繪插畫</option>
+                  <option value="吉卜力溫暖水彩風" ${state.style === `吉卜力溫暖水彩風` ? `selected` : ``}>吉卜力溫暖水彩風</option>
+                  <option value="極簡扁平教科書圖示" ${state.style === `極簡扁平教科書圖示` ? `selected` : ``}>極簡扁平教科書圖示</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="output-panel">
+            <div class="visual-stage">
+              <div class="visual-art-box">${getVisualSvgArt(preset.iconKey)}</div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;align-items:baseline;gap:var(--space-sm);flex-wrap:wrap;">
+                  <span style="font-family:var(--font-headline);font-size:1.75rem;font-weight:900;">${escapeHtml(preset.word)}</span>
+                  <span class="vocab-pinyin">${escapeHtml(preset.pinyin)}</span>
+                </div>
+                <div style="font-size:0.86rem;color:var(--secondary-ink);font-weight:700;">注音：${escapeHtml(preset.zhuyin)}</div>
+                <div style="font-size:0.85rem;color:var(--on-surface-variant);"><strong>部首筆畫筆記：</strong>${escapeHtml(preset.strokes)}</div>
+                <div style="font-size:0.85rem;background:var(--surface-container);padding:8px 12px;border-radius:var(--rounded);margin-top:4px;">
+                  <strong>示意畫面：</strong>${escapeHtml(preset.scene)}
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <strong>${escapeHtml(state.platform)} 英文提示詞</strong>
+                <button type="button" class="btn btn-primary" style="min-height:36px;padding:4px 14px;" onclick="copyVisualPrompt()">複製 Prompt</button>
+              </div>
+              <div class="prompt-box" id="visual-prompt-output"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      computeVisualPrompt(preset);
+    }
+
+    function selectVisualPreset(word) {
+      appState.toolInputs.visual.word = word;
+      persistState();
+      renderToolWorkspace(`visual`);
+    }
+
+    function updateVisualState() {
+      const w = document.getElementById(`visual-word-input`);
+      const p = document.getElementById(`visual-platform-select`);
+      const s = document.getElementById(`visual-style-select`);
+      if (w) appState.toolInputs.visual.word = w.value;
+      if (p) appState.toolInputs.visual.platform = p.value;
+      if (s) appState.toolInputs.visual.style = s.value;
+      persistState();
+      renderToolWorkspace(`visual`);
+    }
+
+    function buildVisualPromptText(preset) {
+      const s = appState.toolInputs.visual;
+      const isVideo = s.platform.indexOf(`影音`) !== -1;
+      const styleMap = {
+        '日系粉彩手繪插畫': `Japanese kawaii minimal pastel hand-drawn illustration, soft sakura pink and cream palette, clean ink outlines`,
+        '吉卜力溫暖水彩風': `warm watercolor storybook illustration, gentle afternoon sunlight, cozy Taiwanese street atmosphere`,
+        '極簡扁平教科書圖示': `clean flat vector educational flashcard icon, high clarity, centered composition on cream background`
+      };
+      const engStyle = styleMap[s.style] || styleMap['日系粉彩手繪插畫'];
+      if (isVideo) {
+        return `A 4-second gentle looping educational clip illustrating the Mandarin concept "${preset.word}" (${preset.pinyin}). Scene: ${preset.scene}. Visual direction: ${engStyle}, smooth subtle camera pan, clear focal subject for language learners, no overlaid text --ratio 16:9`;
+      }
+      return `Educational flashcard illustration for Mandarin vocabulary "${preset.word}" (${preset.pinyin}). Visual scene: ${preset.scene}. Style: ${engStyle}, uncluttered background, clear visual meaning --ar 1:1 --v 6.1`;
+    }
+
+    function computeVisualPrompt(preset) {
+      const el = document.getElementById(`visual-prompt-output`);
+      if (el) el.textContent = buildVisualPromptText(preset);
+    }
+
+    function copyVisualPrompt() {
+      const el = document.getElementById(`visual-prompt-output`);
+      if (el) copyTextToClipboard(el.textContent, `已複製生詞視覺提示詞！`);
+    }
+
+    // -------------------------------------------------------------------------
+    // Tool 4: 教材比對資料庫 (TBCL / 國教院等級比對)
+    // -------------------------------------------------------------------------
+    function renderTbclTool(container) {
+      const state = appState.toolInputs.tbcl;
+      container.innerHTML = `
+        <div class="workspace-split">
+          <div class="form-panel">
+            <div class="field-group">
+              <span class="field-label">載入範例教材文本</span>
+              <div class="preset-strip">
+                ${TBCL_SAMPLES.map(function (smp, idx) {
+                  return `<button type="button" class="preset-pill" onclick="loadTbclSample(${idx})">${escapeHtml(smp.label)}</button>`;
+                }).join(``)}
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="tbcl-text-input">貼上華語課文或閱讀短文</label>
+              <textarea id="tbcl-text-input" class="textarea-control" style="min-height:150px;" oninput="updateTbclAnalysis()">${escapeHtml(state.text)}</textarea>
+            </div>
+            <div class="vocab-mini-card">
+              <div style="font-weight:800;font-size:0.88rem;margin-bottom:4px;">🏛️ 官方檢索與參考基準（純文字標示）</div>
+              <ul style="margin:0;padding-left:1.15rem;font-size:0.82rem;color:var(--on-surface-variant);line-height:1.65;">
+                <li><strong>國家教育研究院 (NAER)</strong>：臺灣華語文能力基準 (TBCL) 漢字表、詞語表、語法點分級標準（3等7級）。</li>
+                <li><strong>COCT 華語文語料庫整合應用系統</strong>：可即時查詢詞頻、詞性與 TOCFL 華語文能力測驗對應級別。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="output-panel">
+            <div class="preview-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);">
+                <strong>TBCL 詞彙分級即時比對結果</strong>
+                <span class="tool-tag" id="tbcl-summary-badge">分析中…</span>
+              </div>
+              <div class="tbcl-annotated-text" id="tbcl-annotated-output"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.78rem;">
+                <span class="tbcl-token tbcl-lv1">第1級（基礎入門）</span>
+                <span class="tbcl-token tbcl-lv2">第2級（基礎）</span>
+                <span class="tbcl-token tbcl-lv3">第3級（進階基礎）</span>
+                <span class="tbcl-token tbcl-lv4">第4級（中級）</span>
+                <span class="tbcl-token tbcl-lv5">第5–7級 / 超綱詞</span>
+              </div>
+            </div>
+
+            <div class="preview-card">
+              <strong>各等級詞彙比例分布</strong>
+              <div id="tbcl-bars-output" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      updateTbclAnalysis();
+    }
+
+    function loadTbclSample(idx) {
+      const smp = TBCL_SAMPLES[idx];
+      if (!smp) return;
+      const ta = document.getElementById(`tbcl-text-input`);
+      if (ta) ta.value = smp.text;
+      updateTbclAnalysis();
+    }
+
+    function segmentAndScoreTbcl(text) {
+      const dictKeys = Object.keys(TBCL_LEXICON).sort(function (a, b) { return b.length - a.length; });
+      const tokens = [];
+      let i = 0;
+      while (i < text.length) {
+        const ch = text[i];
+        if (/[\s，。、！？：「」『』（）,.!?\n]/.test(ch)) {
+          tokens.push({ word: ch, level: 0 });
+          i += 1;
+          continue;
+        }
+        let matched = null;
+        for (let k = 0; k < dictKeys.length; k++) {
+          const key = dictKeys[k];
+          if (text.startsWith(key, i)) {
+            matched = { word: key, level: TBCL_LEXICON[key] };
+            break;
+          }
+        }
+        if (matched) {
+          tokens.push(matched);
+          i += matched.word.length;
+        } else {
+          // Unmatched CJK character falls back to level 3 or 5 heuristic
+          tokens.push({ word: ch, level: /[\u4e00-\u9fff]/.test(ch) ? 3 : 0 });
+          i += 1;
+        }
+      }
+      return tokens;
+    }
+
+    function updateTbclAnalysis() {
+      const ta = document.getElementById(`tbcl-text-input`);
+      const text = ta ? ta.value : appState.toolInputs.tbcl.text;
+      appState.toolInputs.tbcl.text = text;
+      persistState();
+
+      const tokens = segmentAndScoreTbcl(text);
+      const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      let totalWords = 0;
+
+      const htmlTokens = tokens.map(function (t) {
+        if (t.level === 0) return escapeHtml(t.word);
+        counts[t.level] = (counts[t.level] || 0) + 1;
+        totalWords += 1;
+        return `<span class="tbcl-token tbcl-lv${t.level}" title="TBCL 第 ${t.level} 級">${escapeHtml(t.word)}</span>`;
+      }).join(``);
+
+      const outEl = document.getElementById(`tbcl-annotated-output`);
+      if (outEl) outEl.innerHTML = htmlTokens || `<span class="field-hint">請輸入華語文本以進行比對。</span>`;
+
+      // Determine recommended TBCL level (weighted 80th percentile)
+      let recLevel = `第1–2級（基礎）`;
+      const highRatio = totalWords ? (counts[4] + counts[5]) / totalWords : 0;
+      const midRatio = totalWords ? (counts[3] + counts[4] + counts[5]) / totalWords : 0;
+      if (highRatio > 0.22) recLevel = `建議程度：第5–7級（精熟/流利）`;
+      else if (midRatio > 0.30) recLevel = `建議程度：第3–4級（進階/中級）`;
+      else recLevel = `建議程度：第1–2級（基礎入門）`;
+
+      const badge = document.getElementById(`tbcl-summary-badge`);
+      if (badge) badge.textContent = totalWords ? `共 ${totalWords} 詞塊 · ${recLevel}` : `尚無內容`;
+
+      const barsEl = document.getElementById(`tbcl-bars-output`);
+      if (barsEl) {
+        const labels = { 1: `第1級`, 2: `第2級`, 3: `第3級`, 4: `第4級`, 5: `第5–7級` };
+        barsEl.innerHTML = [1, 2, 3, 4, 5].map(function (lv) {
+          const pct = totalWords ? Math.round((counts[lv] / totalWords) * 100) : 0;
+          return `
+            <div class="level-bar-row">
+              <span>${labels[lv]}</span>
+              <div class="level-bar-track"><div class="level-bar-fill" style="width:${pct}%;"></div></div>
+              <span style="text-align:right;font-family:var(--font-mono);">${pct}%</span>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Tool 5: Information Gap (資訊差) 工作單生成器
+    // -------------------------------------------------------------------------
+    function renderInfoGapTool(container) {
+      const state = appState.toolInputs.infogap;
+      const sc = INFOGAP_SCENARIOS.find(function (x) { return x.id === state.scenarioId; }) || INFOGAP_SCENARIOS[0];
+
+      const showA = state.viewMode === `both` || state.viewMode === `A`;
+      const showB = state.viewMode === `both` || state.viewMode === `B`;
+
+      container.innerHTML = `
+        <div class="workspace-split">
+          <div class="form-panel">
+            <div class="field-group">
+              <span class="field-label">選擇課堂口語任務主題</span>
+              <div class="preset-strip">
+                ${INFOGAP_SCENARIOS.map(function (item) {
+                  return `<button type="button" class="preset-pill ${item.id === sc.id ? `selected` : ``}" onclick="selectInfoGapScenario('${item.id}')">${escapeHtml(item.name)}</button>`;
+                }).join(``)}
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">切換發放視角預覽</span>
+              <div class="preset-strip">
+                <button type="button" class="preset-pill ${state.viewMode === `both` ? `selected` : ``}" onclick="setInfoGapView('both')">教師對照 (A+B)</button>
+                <button type="button" class="preset-pill ${state.viewMode === `A` ? `selected` : ``}" onclick="setInfoGapView('A')">僅看 Student A</button>
+                <button type="button" class="preset-pill ${state.viewMode === `B` ? `selected` : ``}" onclick="setInfoGapView('B')">僅看 Student B</button>
+              </div>
+            </div>
+            <div class="vocab-mini-card">
+              <div style="font-weight:800;margin-bottom:4px;">🎯 教學目標（${escapeHtml(sc.level)}）</div>
+              <div style="font-size:0.86rem;color:var(--on-surface-variant);">${escapeHtml(sc.goal)}</div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="downloadInfoGapWorksheet()">
+              <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>下載 A/B 工作單 (.txt)</span>
+            </button>
+          </div>
+
+          <div class="output-panel">
+            <div class="worksheet-pair">
+              ${showA ? `
+                <div class="worksheet-sheet">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <strong>🍓 Student A 學習單</strong>
+                    <span class="tool-tag">不可偷看 B 喔！</span>
+                  </div>
+                  <table class="worksheet-table">
+                    <thead><tr>${sc.headers.slice(1).map(function (h) { return `<th>${escapeHtml(h)}</th>`; }).join(``)}</tr></thead>
+                    <tbody><tr>${sc.rowA.slice(1).map(function (cell) {
+                      return `<td>${cell.indexOf(`[ ? ]`) !== -1 ? `<span class="gap-blank">? 待詢問</span>` : escapeHtml(cell)}</td>`;
+                    }).join(``)}</tr></tbody>
+                  </table>
+                  <div style="margin-top:10px;font-size:0.84rem;">
+                    <strong>口語提問鷹架：</strong>
+                    <ul style="margin:4px 0 0;padding-left:1.2rem;">
+                      ${sc.promptsA.map(function (p) { return `<li>${escapeHtml(p)}</li>`; }).join(``)}
+                    </ul>
+                  </div>
+                </div>
+              ` : ``}
+
+              ${showB ? `
+                <div class="worksheet-sheet">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <strong>🌸 Student B 學習單</strong>
+                    <span class="tool-tag">不可偷看 A 喔！</span>
+                  </div>
+                  <table class="worksheet-table">
+                    <thead><tr>${sc.headers.slice(1).map(function (h) { return `<th>${escapeHtml(h)}</th>`; }).join(``)}</tr></thead>
+                    <tbody><tr>${sc.rowB.slice(1).map(function (cell) {
+                      return `<td>${cell.indexOf(`[ ? ]`) !== -1 ? `<span class="gap-blank">? 待詢問</span>` : escapeHtml(cell)}</td>`;
+                    }).join(``)}</tr></tbody>
+                  </table>
+                  <div style="margin-top:10px;font-size:0.84rem;">
+                    <strong>口語提問鷹架：</strong>
+                    <ul style="margin:4px 0 0;padding-left:1.2rem;">
+                      ${sc.promptsB.map(function (p) { return `<li>${escapeHtml(p)}</li>`; }).join(``)}
+                    </ul>
+                  </div>
+                </div>
+              ` : ``}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectInfoGapScenario(id) {
+      appState.toolInputs.infogap.scenarioId = id;
+      persistState();
+      renderToolWorkspace(`infogap`);
+      refreshLucideIcons();
+    }
+
+    function setInfoGapView(mode) {
+      appState.toolInputs.infogap.viewMode = mode;
+      persistState();
+      renderToolWorkspace(`infogap`);
+      refreshLucideIcons();
+    }
+
+    function downloadInfoGapWorksheet() {
+      const sc = INFOGAP_SCENARIOS.find(function (x) { return x.id === appState.toolInputs.infogap.scenarioId; }) || INFOGAP_SCENARIOS[0];
+      const content = [
+        `【Strawberry 華語資訊差工作單】${sc.name} (${sc.level})`,
+        `教學目標：${sc.goal}`,
+        ``,
+        `--- Student A ---`,
+        sc.headers.join(` | `),
+        sc.rowA.join(` | `),
+        `提問提示：\n- ` + sc.promptsA.join(`\n- `),
+        ``,
+        `--- Student B ---`,
+        sc.headers.join(` | `),
+        sc.rowB.join(` | `),
+        `提問提示：\n- ` + sc.promptsB.join(`\n- `)
+      ].join(`\n`);
+      downloadTxtFile(`infogap-${sc.id}.txt`, content);
+    }
+
+    // -------------------------------------------------------------------------
+    // Tool 6 (Custom A): 漢字部件拆解與象形故事卡 + 田字格手寫畫布
+    // -------------------------------------------------------------------------
+    function renderHanziTool(container) {
+      const state = appState.toolInputs.hanzi;
+      const ch = (state.char || `休`).trim().charAt(0) || `休`;
+      const data = HANZI_DICT[ch] || {
+        category: `形聲／組合漢字`,
+        structure: `複合部件結構`,
+        strokes: `依標準筆順由左至右、由上至下`,
+        pinyin: `（可於課堂引導讀音）`,
+        parts: [
+          { char: ch, name: `整體字形`, meaning: `可拆解偏旁與聲旁聯想` }
+        ],
+        story: `引導學生觀察「${ch}」的偏旁線索，將形旁（意義）與生活圖像連結，建立專屬記憶故事。`,
+        tip: `書寫時注意田字格中心十字交叉點，保持字架平穩均衡。`
+      };
+
+      container.innerHTML = `
+        <div class="workspace-split">
+          <div class="form-panel">
+            <div class="field-group">
+              <span class="field-label">高頻易錯／故事漢字精選</span>
+              <div class="preset-strip">
+                ${Object.keys(HANZI_DICT).map(function (k) {
+                  return `<button type="button" class="preset-pill ${k === ch ? `selected` : ``}" onclick="selectHanziPreset('${k}')">${escapeHtml(k)}</button>`;
+                }).join(``)}
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="hanzi-char-input">輸入單一漢字進行拆解</label>
+              <input type="text" id="hanzi-char-input" class="input-control" maxlength="2" value="${escapeHtml(ch)}" oninput="updateHanziInput()" />
+            </div>
+            <div class="vocab-mini-card">
+              <div style="font-weight:800;margin-bottom:4px;">✍️ 教師備課寫字提示</div>
+              <div style="font-size:0.86rem;color:var(--on-surface-variant);">${escapeHtml(data.tip)}</div>
+            </div>
+          </div>
+
+          <div class="output-panel">
+            <div class="preview-card">
+              <div class="hanzi-stage">
+                <div class="tianzige-wrap">
+                  <canvas id="tianzige-canvas" class="tianzige-canvas" width="160" height="160" aria-label="漢字田字格手寫描紅區"></canvas>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="preset-pill" onclick="clearTianzigeCanvas()">清除重寫</button>
+                    <button type="button" class="preset-pill" onclick="drawTianzigeGuide('${escapeHtml(ch)}')">重繪底字</button>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+                  <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                    <span style="font-family:var(--font-headline);font-size:2rem;font-weight:900;">${escapeHtml(ch)}</span>
+                    <span class="vocab-pinyin">${escapeHtml(data.pinyin)}</span>
+                    <span class="tool-tag">${escapeHtml(data.category)}</span>
+                    <span class="tool-tag">${escapeHtml(data.structure)} · ${escapeHtml(String(data.strokes))} 畫</span>
+                  </div>
+
+                  <div class="radical-tiles">
+                    ${data.parts.map(function (p, idx) {
+                      return `${idx > 0 ? `<span style="font-weight:900;color:var(--primary-accessible);">＋</span>` : ``}
+                        <div class="radical-tile">
+                          <span class="radical-char">${escapeHtml(p.char)}</span>
+                          <span style="font-size:0.74rem;font-weight:700;color:var(--primary-accessible);">${escapeHtml(p.name)}</span>
+                          <span style="display:block;font-size:0.75rem;color:var(--on-surface-variant);">${escapeHtml(p.meaning)}</span>
+                        </div>`;
+                    }).join(``)}
+                  </div>
+
+                  <div class="vocab-mini-card" style="background:var(--surface-container);">
+                    <strong>📖 象形聯想記憶故事：</strong>
+                    <span>${escapeHtml(data.story)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      setupTianzigeCanvas(ch);
+    }
+
+    function selectHanziPreset(ch) {
+      appState.toolInputs.hanzi.char = ch;
+      persistState();
+      renderToolWorkspace(`hanzi`);
+    }
+
+    function updateHanziInput() {
+      const inp = document.getElementById(`hanzi-char-input`);
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (val) {
+        appState.toolInputs.hanzi.char = val.charAt(0);
+        persistState();
+        renderToolWorkspace(`hanzi`);
+      }
+    }
+
+    function setupTianzigeCanvas(ch) {
+      const canvas = document.getElementById(`tianzige-canvas`);
+      if (!canvas) return;
+      drawTianzigeGuide(ch);
+
+      let drawing = false;
+      const ctx = canvas.getContext(`2d`);
+
+      function getPos(evt) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      canvas.onpointerdown = function (e) {
+        drawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      };
+      canvas.onpointermove = function (e) {
+        if (!drawing) return;
+        const pos = getPos(e);
+        ctx.strokeStyle = `#4E2A35`;
+        ctx.lineWidth = 6;
+        ctx.lineCap = `round`;
+        ctx.lineJoin = `round`;
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      };
+      canvas.onpointerup = function () { drawing = false; };
+      canvas.onpointerleave = function () { drawing = false; };
+    }
+
+    function clearTianzigeCanvas() {
+      const canvas = document.getElementById(`tianzige-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function drawTianzigeGuide(ch) {
+      const canvas = document.getElementById(`tianzige-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.fillStyle = `#F3CBD4`;
+      ctx.font = `700 108px "Zen Maru Gothic", "Noto Sans TC", sans-serif`;
+      ctx.textAlign = `center`;
+      ctx.textBaseline = `middle`;
+      ctx.fillText(ch, 80, 84);
+      ctx.restore();
+    }
+
+    // -------------------------------------------------------------------------
+    // Tool 7 (Custom B): 聲調最小對立體與變調練習單 + Web Audio 聲調曲線聽辨
+    // -------------------------------------------------------------------------
+    function renderToneTool(container) {
+      const state = appState.toolInputs.tone;
+      const group = TONE_DATA[state.mode] || TONE_DATA.t2_t3;
+
+      container.innerHTML = `
+        <div class="workspace-split">
+          <div class="form-panel">
+            <div class="field-group">
+              <span class="field-label">選擇發音訓練主題</span>
+              <div class="preset-strip">
+                <button type="button" class="preset-pill ${state.mode === `t2_t3` ? `selected` : ``}" onclick="setToneMode('t2_t3')">二聲 vs. 三聲</button>
+                <button type="button" class="preset-pill ${state.mode === `bu_sandhi` ? `selected` : ``}" onclick="setToneMode('bu_sandhi')">「不」的變調</button>
+                <button type="button" class="preset-pill ${state.mode === `yi_sandhi` ? `selected` : ``}" onclick="setToneMode('yi_sandhi')">「一」的變調</button>
+                <button type="button" class="preset-pill ${state.mode === `t3_sandhi` ? `selected` : ``}" onclick="setToneMode('t3_sandhi')">三聲連讀變調</button>
+              </div>
+            </div>
+            <div class="vocab-mini-card">
+              <div style="font-weight:800;margin-bottom:4px;">🎵 聲調規則講解</div>
+              <div style="font-size:0.86rem;color:var(--on-surface-variant);">${escapeHtml(group.rule)}</div>
+            </div>
+            <div class="vocab-mini-card">
+              <div style="font-weight:800;margin-bottom:6px;">試聽標準四聲調值輪廓（五度標調法）</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="tone-play-btn" onclick="playToneContour(1)">▶ 一聲 (55)</button>
+                <button type="button" class="tone-play-btn" onclick="playToneContour(2)">▶ 二聲 (35)</button>
+                <button type="button" class="tone-play-btn" onclick="playToneContour(3)">▶ 三聲 (214)</button>
+                <button type="button" class="tone-play-btn" onclick="playToneContour(4)">▶ 四聲 (51)</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="downloadToneWorksheet()">
+              <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>下載朗讀與辨音練習單 (.txt)</span>
+            </button>
+          </div>
+
+          <div class="output-panel">
+            <div class="preview-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);">
+                <strong>${escapeHtml(group.title)}</strong>
+                <span class="tool-tag">點擊按鈕聆聽聲調輪廓</span>
+              </div>
+              <div class="tone-pair-list">
+                ${group.pairs.map(function (p) {
+                  return `
+                    <div class="tone-pair-card">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <strong style="font-size:1.05rem;">${escapeHtml(p.a)}</strong>
+                        <button type="button" class="tone-play-btn" onclick="playToneContour(${p.toneA})">🔊 聽調值</button>
+                      </div>
+                      <div style="font-size:0.8rem;color:var(--on-surface-variant);">${escapeHtml(p.aMeaning)}</div>
+                      <div style="height:1px;background:var(--outline-variant);margin:4px 0;"></div>
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <strong style="font-size:1.05rem;color:var(--primary-accessible);">${escapeHtml(p.b)}</strong>
+                        <button type="button" class="tone-play-btn" onclick="playToneContour(${p.toneB})">🔊 聽調值</button>
+                      </div>
+                      <div style="font-size:0.8rem;color:var(--on-surface-variant);">${escapeHtml(p.bMeaning)}</div>
+                    </div>
+                  `;
+                }).join(``)}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setToneMode(mode) {
+      appState.toolInputs.tone.mode = mode;
+      persistState();
+      renderToolWorkspace(`tone`);
+      refreshLucideIcons();
+    }
+
+    function playToneContour(tone) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          showToast(`瀏覽器不支援音訊合成`);
+          return;
+        }
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = `sine`;
+        const now = ctx.currentTime;
+        const dur = 0.48;
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        if (tone === 1) {
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.linearRampToValueAtTime(340, now + dur);
+        } else if (tone === 2) {
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(360, now + dur);
+        } else if (tone === 3) {
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.24);
+          osc.frequency.linearRampToValueAtTime(295, now + dur);
+        } else {
+          osc.frequency.setValueAtTime(370, now);
+          osc.frequency.linearRampToValueAtTime(175, now + dur);
+        }
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+        showToast(`正在播放第 ${tone} 聲輪廓`);
+      } catch (e) {
+        showToast(`音訊播放需於使用者點擊後啟動`);
+      }
+    }
+
+    function downloadToneWorksheet() {
+      const group = TONE_DATA[appState.toolInputs.tone.mode] || TONE_DATA.t2_t3;
+      const lines = [
+        `【Strawberry 華語聲調與變調練習單】`,
+        group.title,
+        `規則提示：${group.rule}`,
+        ``,
+        `--- 最小對立體朗讀與辨音 ---`
+      ];
+      group.pairs.forEach(function (p, i) {
+        lines.push(`${i + 1}. ${p.a} (${p.aMeaning})  vs.  ${p.b} (${p.bMeaning})`);
+      });
+      downloadTxtFile(`tone-practice-${appState.toolInputs.tone.mode}.txt`, lines.join(`\n`));
+    }
+
+    // =========================================================================
+    // 7. History & My Works Drawer
+    // =========================================================================
+    function buildSnapshotForActiveTool() {
+      const key = appState.activeTool;
+      const meta = TOOL_META[key];
+      let title = meta.title;
+      let preview = ``;
+
+      if (key === `vocab`) {
+        title = `生詞簡報：${appState.toolInputs.vocab.words}`;
+        preview = `${appState.toolInputs.vocab.level} · ${appState.toolInputs.vocab.context}`;
+      } else if (key === `grammar`) {
+        title = `語法簡報：${appState.toolInputs.grammar.name}`;
+        preview = `對象：${appState.toolInputs.grammar.target}`;
+      } else if (key === `visual`) {
+        title = `生詞視覺卡：${appState.toolInputs.visual.word}`;
+        preview = `${appState.toolInputs.visual.platform} · ${appState.toolInputs.visual.style}`;
+      } else if (key === `tbcl`) {
+        title = `TBCL 教材分析`;
+        preview = appState.toolInputs.tbcl.text.slice(0, 42) + `…`;
+      } else if (key === `infogap`) {
+        const sc = INFOGAP_SCENARIOS.find(function (x) { return x.id === appState.toolInputs.infogap.scenarioId; });
+        title = `資訊差工作單：${sc ? sc.name : `任務`}`;
+        preview = sc ? sc.level : ``;
+      } else if (key === `hanzi`) {
+        title = `漢字故事卡：「${appState.toolInputs.hanzi.char}」`;
+        preview = `部件拆解與田字格練習`;
+      } else if (key === `tone`) {
+        const g = TONE_DATA[appState.toolInputs.tone.mode];
+        title = `聲調練習：${g ? g.title.slice(0, 16) : `最小對立體`}`;
+        preview = `語音聽辨與課堂朗讀單`;
+      }
+
+      return {
+        id: `item_${Date.now()}`,
+        toolKey: key,
+        category: meta.title,
+        title: title,
+        preview: preview,
+        date: new Date().toLocaleDateString(`zh-TW`, { month: `2-digit`, day: `2-digit`, hour: `2-digit`, minute: `2-digit` }),
+        payload: JSON.parse(JSON.stringify(appState.toolInputs[key]))
+      };
+    }
+
+    function saveCurrentToHistory(starred) {
+      const snap = buildSnapshotForActiveTool();
+      snap.starred = Boolean(starred);
+      appState.history.unshift(snap);
+      if (appState.history.length > 40) appState.history.length = 40;
+      persistState();
+      updateHistoryBadge();
+      renderDrawerList();
+      showToast(starred ? `已收藏至「我的教學作品」★` : `已儲存至備課歷史紀錄`);
+    }
+
+    function updateHistoryBadge() {
+      const badge = document.getElementById(`history-count-badge`);
+      if (badge) badge.textContent = String(appState.history.length);
+    }
+
+    function openHistoryDrawer(filter) {
+      closeProfileDropdown();
+      appState.drawerFilter = filter || `all`;
+      const drawer = document.getElementById(`history-drawer`);
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      const title = document.getElementById(`drawer-title`);
+      if (title) title.textContent = appState.drawerFilter === `starred` ? `我的教學作品` : `備課歷史紀錄`;
+      updateDrawerFilterButtons();
+      renderDrawerList();
+      if (drawer) drawer.classList.add(`open`);
+      if (backdrop) backdrop.classList.add(`open`);
+      refreshLucideIcons();
+    }
+
+    function closeHistoryDrawer() {
+      const drawer = document.getElementById(`history-drawer`);
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      if (drawer) drawer.classList.remove(`open`);
+      if (backdrop) backdrop.classList.remove(`open`);
+    }
+
+    function setDrawerFilter(filter) {
+      appState.drawerFilter = filter;
+      const title = document.getElementById(`drawer-title`);
+      if (title) title.textContent = filter === `starred` ? `我的教學作品` : `備課歷史紀錄`;
+      updateDrawerFilterButtons();
+      renderDrawerList();
+    }
+
+    function updateDrawerFilterButtons() {
+      const allBtn = document.getElementById(`filter-all`);
+      const starBtn = document.getElementById(`filter-starred`);
+      if (allBtn) allBtn.classList.toggle(`selected`, appState.drawerFilter === `all`);
+      if (starBtn) starBtn.classList.toggle(`selected`, appState.drawerFilter === `starred`);
+    }
+
+    function renderDrawerList() {
+      const listEl = document.getElementById(`drawer-list`);
+      if (!listEl) return;
+
+      const items = appState.history.filter(function (h) {
+        return appState.drawerFilter === `starred` ? h.starred : true;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="vocab-mini-card" style="text-align:center;padding:var(--space-xl) var(--space-md);">
+            <div style="font-size:2rem;margin-bottom:6px;">🍓</div>
+            <strong>${appState.drawerFilter === `starred` ? `尚未收藏教學作品` : `目前還沒有備課紀錄`}</strong>
+            <p style="font-size:0.84rem;color:var(--on-surface-variant);margin:6px 0 12px;">
+              在任一備課工具完成設定後，點擊「存入歷史紀錄」或「收藏至我的作品」，即可隨時重新開啟！
+            </p>
+            <button type="button" class="btn btn-soft" onclick="closeHistoryDrawer()">開始備課</button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(function (item) {
+        return `
+          <div class="history-item">
+            <div class="history-item-head">
+              <span class="tool-tag">${escapeHtml(item.category)}</span>
+              <span style="font-size:0.74rem;color:var(--on-surface-variant);">${escapeHtml(item.date)}</span>
+            </div>
+            <strong style="font-size:0.96rem;">${escapeHtml(item.title)}</strong>
+            <div style="font-size:0.82rem;color:var(--on-surface-variant);">${escapeHtml(item.preview)}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;">
+              <button type="button" class="btn btn-soft" style="min-height:34px;padding:4px 12px;font-size:0.8rem;" onclick="reopenHistoryItem('${item.id}')">重新開啟</button>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="btn btn-ghost" style="min-height:34px;padding:4px 10px;" onclick="toggleStarHistoryItem('${item.id}')" title="收藏／取消收藏">
+                  ${item.starred ? `★ 已收藏` : `☆ 收藏`}
+                </button>
+                <button type="button" class="btn btn-ghost" style="min-height:34px;padding:4px 10px;" onclick="deleteHistoryItem('${item.id}')" aria-label="刪除紀錄">刪除</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function reopenHistoryItem(id) {
+      const found = appState.history.find(function (h) { return h.id === id; });
+      if (!found || !TOOL_META[found.toolKey]) return;
+      appState.toolInputs[found.toolKey] = Object.assign({}, appState.toolInputs[found.toolKey], found.payload);
+      closeHistoryDrawer();
+      selectTool(found.toolKey, true, false);
+      showToast(`已載入「${found.title}」`);
+    }
+
+    function toggleStarHistoryItem(id) {
+      const found = appState.history.find(function (h) { return h.id === id; });
+      if (!found) return;
+      found.starred = !found.starred;
+      persistState();
+      renderDrawerList();
+    }
+
+    function deleteHistoryItem(id) {
+      appState.history = appState.history.filter(function (h) { return h.id !== id; });
+      persistState();
+      updateHistoryBadge();
+      renderDrawerList();
+    }
+
+    function exportAllHistory() {
+      if (appState.history.length === 0) {
+        showToast(`目前沒有可匯出的歷史紀錄`);
+        return;
+      }
+      const txt = appState.history.map(function (h, i) {
+        return `${i + 1}. [${h.date}] ${h.title} (${h.category})\n   摘要：${h.preview}`;
+      }).join(`\n\n`);
+      downloadTxtFile(`strawberry-teaching-history.txt`, txt);
+    }
+
+    // Close dropdown on outside click
+    document.addEventListener(`click`, function (e) {
+      const wrap = document.getElementById(`profile-wrap`);
+      if (wrap && !wrap.contains(e.target)) {
+        closeProfileDropdown();
+      }
+    });
+
+    // Boot
+    document.addEventListener(`DOMContentLoaded`, function () {
+      refreshLucideIcons();
+      loadInitialState();
+    });
+  </script>
+</body>
+</html>
